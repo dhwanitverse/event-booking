@@ -1,4 +1,4 @@
-import { Calendar, MapPin, Users } from 'lucide-react';
+import { Calendar, MapPin, Users, Flame } from 'lucide-react';
 import { EventCategory, EventItem } from '../types';
 
 const categoryBanners: Record<EventCategory, string> = {
@@ -19,18 +19,30 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
   const isStarted = eventDate <= new Date();
   const isDisabled = isSoldOut || isStarted;
 
+  const availabilityPct =
+    event.totalSeats > 0 ? Math.round((event.seatsAvailable / event.totalSeats) * 100) : 0;
+  const isSellingFast = !isSoldOut && !isStarted && availabilityPct <= 25;
+
   const month = eventDate.toLocaleString('en-US', { month: 'short' }).toUpperCase();
   const day = eventDate.getDate();
 
   return (
-    <article className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-200 overflow-hidden flex flex-col justify-between group">
+    <article className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 overflow-hidden flex flex-col justify-between group">
       <div>
         <div
           className={`h-28 bg-gradient-to-r ${categoryBanners[event.category]} p-4 flex items-start justify-between relative`}
         >
-          <span className="text-[11px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/30 text-white backdrop-blur-sm">
-            {event.category}
-          </span>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[11px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/30 text-white backdrop-blur-sm w-fit">
+              {event.category}
+            </span>
+            {isSellingFast && (
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 shadow-sm w-fit">
+                <Flame className="w-3 h-3" />
+                Selling Fast
+              </span>
+            )}
+          </div>
           <div className="bg-white text-slate-900 rounded-xl px-2.5 py-1 text-center shadow-sm">
             <span className="block text-[10px] font-bold text-rose-600 leading-tight">{month}</span>
             <span className="block text-base font-extrabold leading-tight">{day}</span>
@@ -43,7 +55,7 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
             {event.name}
           </h2>
 
-          <div className="space-y-1.5 text-sm text-slate-600">
+          <div className="space-y-1.5 text-sm text-slate-600 mb-4">
             <p className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-rose-500 shrink-0" />
               <span className="truncate">{event.venue}</span>
@@ -64,36 +76,18 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
             </p>
           </div>
 
-          {!isSoldOut && event.totalSeats > 0 && (
-            <div className="mt-3">
-              <div className="flex items-center justify-between text-[11px] font-semibold mb-1">
-                <span
-                  className={
-                    event.seatsAvailable / event.totalSeats <= 0.25
-                      ? 'text-rose-600'
-                      : 'text-slate-500'
-                  }
-                >
-                  {event.seatsAvailable / event.totalSeats <= 0.25 ? 'Selling Fast!' : 'Availability'}
-                </span>
-                <span className="text-slate-500">
-                  {Math.round((event.seatsAvailable / event.totalSeats) * 100)}%
-                </span>
-              </div>
-              <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                <div
-                  className={`h-full rounded-full transition-all ${
-                    event.seatsAvailable / event.totalSeats <= 0.25
-                      ? 'bg-gradient-to-r from-rose-500 to-amber-500'
-                      : 'bg-emerald-500'
-                  }`}
-                  style={{
-                    width: `${Math.min(100, Math.round((event.seatsAvailable / event.totalSeats) * 100))}%`,
-                  }}
-                />
-              </div>
-            </div>
-          )}
+          <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div
+              className={`h-full rounded-full transition-all ${
+                isSoldOut
+                  ? 'bg-rose-500'
+                  : isSellingFast
+                    ? 'bg-amber-500'
+                    : 'bg-emerald-500'
+              }`}
+              style={{ width: `${availabilityPct}%` }}
+            />
+          </div>
         </div>
       </div>
 
