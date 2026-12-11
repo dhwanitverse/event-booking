@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+enum EventCategory {
+  CONCERT
+  CONFERENCE
+  SPORTS
+  THEATRE
+}
+
+model User {
+  id           String    @id @default(uuid()) @db.Uuid
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(USER)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime  @updatedAt @db.Timestamptz(6)
+  events       Event[]
+  bookings     Booking[]
+
+  @@map("users")
+}
+
+model Event {
+  id             String        @id @default(uuid()) @db.Uuid
+  eventCode      String        @unique @db.VarChar(20)
+  name           String
+  venue          String
+  category       EventCategory
+  dateTime       DateTime      @db.Timestamptz(6)
+  ticketPrice    Decimal       @db.Decimal(10, 2)
+  seatsAvailable Int
+  totalSeats     Int
+  description    String?
+  createdById    String        @db.Uuid
+  createdBy      User          @relation(fields: [createdById], references: [id])
+  createdAt      DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime      @updatedAt @db.Timestamptz(6)
+  bookings       Booking[]
+
+  @@index([dateTime])
+  @@index([category])
+  @@index([name])
+  @@index([venue])
+  @@map("events")
+}
+
+model Booking {
+  id          String        @id @default(uuid()) @db.Uuid
+  userId      String        @db.Uuid
+  user        User          @relation(fields: [userId], references: [id])
+  eventId     String        @db.Uuid
+  event       Event         @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  tickets     Int
+  unitPrice   Decimal       @db.Decimal(10, 2)
+  totalPrice  Decimal       @db.Decimal(10, 2)
+  bookedAt    DateTime      @default(now()) @db.Timestamptz(6)
+  cancelledAt DateTime?     @db.Timestamptz(6)
+  status      BookingStatus @default(CONFIRMED)
+
+  @@index([userId])
+  @@index([eventId])
+  @@index([status])
+  @@map("bookings")
+}
