@@ -4,6 +4,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
+    setupFiles: ['./tests/helpers/env.setup.ts'],
     include: ['tests/**/*.test.ts'],
     fileParallelism: false,
     coverage: {

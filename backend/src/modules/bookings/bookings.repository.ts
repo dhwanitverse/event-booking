@@ -1,6 +1,22 @@
-import { BookingStatus, PrismaClient } from '@prisma/client';
+import { BookingStatus, Prisma, PrismaClient } from '@prisma/client';
 import { BookingsRepositoryPort } from './bookings.service';
 import { ConflictError, ForbiddenError, NotFoundError } from '../../utils/AppError';
+
+async function withWriteConflictRetry<T>(fn: () => Promise<T>, maxRetries = 6): Promise<T> {
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      const isWriteConflict =
+        err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2034';
+      if (!isWriteConflict || attempt === maxRetries) {
+        throw err;
+      }
+      await new Promise((r) => setTimeout(r, 20 + Math.random() * 40));
+    }
+  }
+  throw new Error('Unreachable');
+}
 
 /**
  * Prisma-backed repository using atomic conditional updates inside $transaction
@@ -10,7 +26,8 @@ export class BookingsRepository implements BookingsRepositoryPort {
   constructor(private readonly prisma: PrismaClient) {}
 
   async bookTicketsAtomic(userId: string, eventId: string, tickets: number) {
-    return this.prisma.$transaction(async (tx) => {
+    return withWriteConflictRetry(() =>
+      this.prisma.$transaction(async (tx) => {
       const event = await tx.event.findUnique({ where: { id: eventId } });
       if (!event) {
         throw new NotFoundError('Event not found');
@@ -59,7 +76,8 @@ export class BookingsRepository implements BookingsRepositoryPort {
           },
         },
       });
-    });
+      })
+    );
   }
 
   async findUserBookings(userId: string, status?: BookingStatus) {
@@ -84,7 +102,8 @@ export class BookingsRepository implements BookingsRepositoryPort {
   }
 
   async cancelBookingAtomic(userId: string, bookingId: string) {
-    return this.prisma.$transaction(async (tx) => {
+    return withWriteConflictRetry(() =>
+      this.prisma.$transaction(async (tx) => {
       const booking = await tx.booking.findUnique({
         where: { id: bookingId },
         include: {
@@ -151,6 +170,7 @@ export class BookingsRepository implements BookingsRepositoryPort {
       });
 
       return updated;
-    });
+      })
+    );
   }
 }
