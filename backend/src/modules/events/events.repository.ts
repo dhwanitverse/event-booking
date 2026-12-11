@@ -27,7 +27,7 @@ export class EventsRepository implements EventsRepositoryPort {
     return this.prisma.event.create({
       data: {
         ...data,
-        ticketPrice: new Prisma.Decimal(data.ticketPrice.toFixed(2)),
+        ticketPrice: Number(data.ticketPrice.toFixed(2)),
       },
     });
   }
@@ -52,7 +52,7 @@ export class EventsRepository implements EventsRepositoryPort {
       data: {
         ...rest,
         ...(ticketPrice !== undefined
-          ? { ticketPrice: new Prisma.Decimal(ticketPrice.toFixed(2)) }
+          ? { ticketPrice: Number(ticketPrice.toFixed(2)) }
           : {}),
       },
     });

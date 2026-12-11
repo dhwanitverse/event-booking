@@ -12,7 +12,7 @@ export const bookTicketsBodySchema = z.object({
 });
 
 export const bookingIdParamSchema = z.object({
-  id: z.string().uuid('Invalid booking id'),
+  id: z.string().regex(/^[a-f\d]{24}$/i, 'Invalid booking id'),
 });
 
 export const myBookingsQuerySchema = z.object({

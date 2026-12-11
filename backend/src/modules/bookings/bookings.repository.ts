@@ -36,7 +36,7 @@ export class BookingsRepository implements BookingsRepositoryPort {
       }
 
       const unitPrice = event.ticketPrice;
-      const totalPrice = unitPrice.mul(tickets);
+      const totalPrice = Number((unitPrice * tickets).toFixed(2));
 
       return tx.booking.create({
         data: {

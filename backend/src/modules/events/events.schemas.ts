@@ -9,7 +9,7 @@ const categoryEnum = z.preprocess(
 );
 
 export const eventIdParamSchema = z.object({
-  id: z.string().uuid('Invalid event id'),
+  id: z.string().regex(/^[a-f\d]{24}$/i, 'Invalid event id'),
 });
 
 export const createEventSchema = z.object({
