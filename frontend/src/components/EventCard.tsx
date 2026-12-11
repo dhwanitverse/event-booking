@@ -1,12 +1,5 @@
-import { Calendar, MapPin, Users, Flame } from 'lucide-react';
-import { EventCategory, EventItem } from '../types';
-
-const categoryBanners: Record<EventCategory, string> = {
-  CONCERT: 'from-rose-600 via-pink-600 to-purple-700',
-  CONFERENCE: 'from-slate-800 via-indigo-800 to-sky-700',
-  SPORTS: 'from-emerald-600 via-teal-600 to-cyan-700',
-  THEATRE: 'from-amber-600 via-orange-600 to-rose-700',
-};
+import { Sparkles, MapPin } from 'lucide-react';
+import { EventItem } from '../types';
 
 interface EventCardProps {
   event: EventItem;
@@ -19,99 +12,102 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
   const isStarted = eventDate <= new Date();
   const isDisabled = isSoldOut || isStarted;
 
-  const availabilityPct =
-    event.totalSeats > 0 ? Math.round((event.seatsAvailable / event.totalSeats) * 100) : 0;
-  const isSellingFast = !isSoldOut && !isStarted && availabilityPct <= 25;
-
-  const month = eventDate.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+  const month = eventDate.toLocaleString('en-US', { month: 'long' });
   const day = eventDate.getDate();
+  const timeStr = eventDate.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 
   return (
-    <article className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 overflow-hidden flex flex-col justify-between group">
-      <div>
-        <div
-          className={`h-28 bg-gradient-to-r ${categoryBanners[event.category]} p-4 flex items-start justify-between relative`}
-        >
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-black/30 text-white backdrop-blur-sm w-fit">
-              {event.category}
+    <article className="relative bg-[#0F1115] text-white rounded-3xl p-3.5 shadow-xl hover:-translate-y-1 transition-all duration-200 border border-slate-800 overflow-hidden">
+      {/* Outer left & right ticket notches */}
+      <span className="w-5 h-5 rounded-full bg-slate-100 absolute -left-2.5 top-1/2 -translate-y-1/2 z-10" />
+      <span className="w-5 h-5 rounded-full bg-slate-100 absolute -right-2.5 top-1/2 -translate-y-1/2 z-10" />
+
+      <div className="flex flex-col sm:flex-row items-stretch">
+        {/* Main Ticket Body */}
+        <div className="flex-1 border border-emerald-400/50 rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-center gap-2 text-[10px] tracking-[0.2em] uppercase text-emerald-300/90 border-b border-emerald-400/30 pb-2 mb-3">
+              <Sparkles className="w-3 h-3" />
+              <span>EventPass Presents</span>
+              <Sparkles className="w-3 h-3" />
+            </div>
+
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <h2 className="text-base sm:text-lg font-extrabold uppercase tracking-wide border border-indigo-400/60 rounded-tr-2xl rounded-bl-2xl px-3 py-1.5 line-clamp-1 flex-1">
+                {event.name}
+              </h2>
+              <span className="w-8 h-8 rounded-full border border-indigo-400/60 flex items-center justify-center text-rose-400 shrink-0">
+                <Sparkles className="w-4 h-4" />
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 text-[11px] mb-3">
+              <span className="px-2.5 py-0.5 rounded-full border border-orange-400/70 text-orange-300">
+                {month} {day}
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full border border-amber-400/70 text-amber-300">
+                {timeStr}
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full border border-indigo-400/70 text-indigo-300">
+                {event.category}
+              </span>
+            </div>
+          </div>
+
+          <div className="border border-rose-400/40 rounded-xl p-2.5 text-xs grid grid-cols-3 gap-2 text-center bg-white/[0.02]">
+            <div>
+              <span className="block text-[10px] text-slate-400">Venue</span>
+              <span className="font-semibold text-slate-200 truncate block" title={event.venue}>
+                <MapPin className="w-3 h-3 inline mr-0.5 text-rose-400" />
+                {event.venue}
+              </span>
+            </div>
+            <div className="border-x border-rose-400/30 px-1">
+              <span className="block text-[10px] text-slate-400">Seats</span>
+              <span className="font-bold text-emerald-300">
+                {isSoldOut ? '0' : `${event.seatsAvailable}/${event.totalSeats}`}
+              </span>
+            </div>
+            <div>
+              <span className="block text-[10px] text-slate-400">Price</span>
+              <span className="font-extrabold text-white">${event.ticketPrice}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Dashed Tear Line */}
+        <div className="hidden sm:flex flex-col items-center justify-center px-2">
+          <div className="h-full border-l-2 border-dashed border-slate-700" />
+        </div>
+
+        {/* Right Ticket Stub */}
+        <div className="sm:w-36 mt-3 sm:mt-0 border border-emerald-400/50 rounded-2xl p-3 flex flex-col justify-between items-center text-center">
+          <div className="w-full">
+            <span className="text-[10px] font-mono text-slate-400 block mb-1">
+              {event.eventCode}
             </span>
-            {isSellingFast && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 shadow-sm w-fit">
-                <Flame className="w-3 h-3" />
-                Selling Fast
-              </span>
-            )}
+            <div className="h-7 w-full bg-[repeating-linear-gradient(90deg,#fff_0px,#fff_2px,transparent_2px,transparent_5px)] opacity-80 rounded-sm mb-2" />
           </div>
-          <div className="bg-white text-slate-900 rounded-xl px-2.5 py-1 text-center shadow-sm">
-            <span className="block text-[10px] font-bold text-rose-600 leading-tight">{month}</span>
-            <span className="block text-base font-extrabold leading-tight">{day}</span>
-          </div>
+
+          <button
+            type="button"
+            disabled={isDisabled}
+            onClick={() => onBookClick(event)}
+            title={
+              isStarted
+                ? 'Event has already started'
+                : isSoldOut
+                  ? 'This event is sold out'
+                  : 'Book tickets'
+            }
+            className="w-full py-2 px-3 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-rose-600 text-white hover:bg-rose-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed transition"
+          >
+            {isStarted ? 'Started' : isSoldOut ? 'Sold Out' : 'Book'}
+          </button>
         </div>
-
-        <div className="p-5">
-          <span className="text-[11px] font-mono text-slate-400">{event.eventCode}</span>
-          <h2 className="text-lg font-bold text-slate-900 mt-0.5 mb-3 line-clamp-2 group-hover:text-rose-600 transition-colors">
-            {event.name}
-          </h2>
-
-          <div className="space-y-1.5 text-sm text-slate-600 mb-4">
-            <p className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-rose-500 shrink-0" />
-              <span className="truncate">{event.venue}</span>
-            </p>
-            <p className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
-              <span>{eventDate.toLocaleString()}</span>
-            </p>
-            <p className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-slate-400 shrink-0" />
-              <span>
-                {isSoldOut ? (
-                  <span className="text-rose-600 font-semibold">Sold out</span>
-                ) : (
-                  `${event.seatsAvailable} / ${event.totalSeats} seats left`
-                )}
-              </span>
-            </p>
-          </div>
-
-          <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-            <div
-              className={`h-full rounded-full transition-all ${
-                isSoldOut
-                  ? 'bg-rose-500'
-                  : isSellingFast
-                    ? 'bg-amber-500'
-                    : 'bg-emerald-500'
-              }`}
-              style={{ width: `${availabilityPct}%` }}
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="px-5 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-3">
-        <div>
-          <span className="text-xs text-slate-500 block">Starting from</span>
-          <span className="text-xl font-extrabold text-slate-900">${event.ticketPrice}</span>
-        </div>
-
-        <button
-          type="button"
-          disabled={isDisabled}
-          onClick={() => onBookClick(event)}
-          title={
-            isStarted
-              ? 'Event has already started'
-              : isSoldOut
-                ? 'This event is sold out'
-                : 'Book tickets'
-          }
-          className="px-5 py-2.5 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 shadow-sm disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed transition"
-        >
-          {isStarted ? 'Started' : isSoldOut ? 'Sold Out' : 'Book'}
-        </button>
       </div>
     </article>
   );
