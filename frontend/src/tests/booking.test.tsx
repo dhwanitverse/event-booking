@@ -1,6 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { EventCard } from '../components/EventCard';
 import { BookModal } from '../components/BookModal';
 import { ToastProvider } from '../context/ToastContext';
@@ -36,8 +35,7 @@ describe('EventCard & BookModal', () => {
     expect(screen.getByRole('button', { name: /started/i })).toBeDisabled();
   });
 
-  it('updates total price live when ticket quantity changes in BookModal', async () => {
-    const user = userEvent.setup();
+  it('updates total price live when ticket quantity changes in BookModal', () => {
     render(
       <ToastProvider>
         <BookModal event={futureEvent} onClose={vi.fn()} onBooked={vi.fn()} />
@@ -45,8 +43,7 @@ describe('EventCard & BookModal', () => {
     );
 
     const qtyInput = screen.getByLabelText(/number of tickets/i);
-    await user.clear(qtyInput);
-    await user.type(qtyInput, '3');
+    fireEvent.change(qtyInput, { target: { value: '3' } });
 
     expect(screen.getByTestId('total-price')).toHaveTextContent('$75.00');
   });
