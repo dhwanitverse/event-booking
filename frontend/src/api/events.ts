@@ -11,6 +11,11 @@ export async function fetchUpcomingEvents(page = 1, limit = 12): Promise<EventsL
   return res.data;
 }
 
+export async function fetchEventById(id: string): Promise<EventItem> {
+  const res = await apiClient.get<{ data: EventItem }>(`/events/${id}`);
+  return res.data.data;
+}
+
 export async function searchEvents(params: {
   name?: string;
   venue?: string;

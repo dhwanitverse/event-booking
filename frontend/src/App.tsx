@@ -5,6 +5,7 @@ import { AdminRoute, ProtectedRoute } from './components/RouteGuards';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { EventDetailsPage } from './pages/EventDetailsPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
 import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -20,6 +21,7 @@ export function App() {
 
             <Route element={<ProtectedRoute />}>
               <Route path="/" element={<DashboardPage />} />
+              <Route path="/events/:id" element={<EventDetailsPage />} />
               <Route path="/my-bookings" element={<MyBookingsPage />} />
             </Route>
 
