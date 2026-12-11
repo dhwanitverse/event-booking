@@ -20,10 +20,10 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
   });
 
   return (
-    <article className="relative bg-[#0F1115] text-white rounded-3xl p-3.5 shadow-xl hover:-translate-y-1 transition-all duration-200 border border-slate-800 overflow-hidden">
+    <article className="relative bg-[#050608] text-[#F5F5F5] rounded-3xl p-3.5 shadow-xl hover:-translate-y-1 transition-all duration-200 border border-zinc-800 hover:border-[#B5F36D]/50 overflow-hidden">
       {/* Outer left & right ticket notches */}
-      <span className="w-5 h-5 rounded-full bg-[#0B0D12] absolute -left-2.5 top-1/2 -translate-y-1/2 z-10" />
-      <span className="w-5 h-5 rounded-full bg-[#0B0D12] absolute -right-2.5 top-1/2 -translate-y-1/2 z-10" />
+      <span className="w-5 h-5 rounded-full bg-[#08090D] absolute -left-2.5 top-1/2 -translate-y-1/2 z-10" />
+      <span className="w-5 h-5 rounded-full bg-[#08090D] absolute -right-2.5 top-1/2 -translate-y-1/2 z-10" />
 
       <div className="flex flex-col sm:flex-row items-stretch">
         {/* Main Ticket Body */}
@@ -103,7 +103,7 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
                   ? 'This event is sold out'
                   : 'Book tickets'
             }
-            className="w-full py-2 px-3 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-rose-600 text-white hover:bg-rose-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed transition"
+            className="w-full py-2 px-3 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-[#B5F36D] text-[#050608] hover:bg-[#a3e655] disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed transition"
           >
             {isStarted ? 'Started' : isSoldOut ? 'Sold Out' : 'Book'}
           </button>

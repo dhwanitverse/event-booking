@@ -13,33 +13,33 @@ export function Navbar() {
   };
 
   const linkClass = (path: string) =>
-    `px-3 py-2 rounded-lg text-sm font-medium transition ${
+    `px-3.5 py-2 rounded-lg text-sm font-medium transition ${
       location.pathname === path
-        ? 'bg-rose-600 text-white'
-        : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+        ? 'bg-[#B5F36D] text-[#050608] font-bold'
+        : 'text-[#9295A1] hover:bg-[#11131A] hover:text-[#F5F5F5]'
     }`;
 
   return (
-    <header className="sticky top-0 z-30 bg-[#1F2533] text-white shadow-md">
+    <header className="sticky top-0 z-30 bg-[#08090D]/95 backdrop-blur border-b border-zinc-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-6">
-          <Link to="/" className="flex items-center gap-2 font-extrabold text-xl tracking-tight">
-            <span className="p-1.5 rounded-lg bg-rose-600 text-white">
+          <Link to="/" className="flex items-center gap-2.5 font-display font-bold text-xl tracking-tight">
+            <span className="p-1.5 rounded-lg bg-[#B5F36D] text-[#050608]">
               <Ticket className="w-5 h-5" />
             </span>
             <span>
-              Event<span className="text-rose-500">Pass</span>
+              TICKET<span className="text-[#B5F36D]">VERSE</span>
             </span>
           </Link>
 
           <nav className="flex items-center gap-1" aria-label="Main navigation">
             <Link to="/" className={linkClass('/')}>
-              Events
+              Explore Events
             </Link>
             <Link to="/my-bookings" className={linkClass('/my-bookings')}>
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="w-4 h-4" />
-                My Bookings
+                My Tickets
               </span>
             </Link>
             {isAdmin && (
@@ -54,16 +54,16 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="hidden sm:inline text-sm text-slate-300">
+          <span className="hidden sm:inline text-sm text-[#9295A1]">
             {user?.name}{' '}
-            <span className="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-rose-400 font-semibold border border-slate-700">
+            <span className="text-xs px-2 py-0.5 rounded-full bg-[#11131A] text-[#A78BFA] font-semibold border border-zinc-800">
               {user?.role}
             </span>
           </span>
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-rose-600 hover:text-white transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#9295A1] hover:bg-rose-600/20 hover:text-rose-400 transition"
           >
             <LogOut className="w-4 h-4" />
             <span className="hidden sm:inline">Logout</span>

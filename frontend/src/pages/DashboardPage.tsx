@@ -70,37 +70,53 @@ export function DashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0D12] text-slate-100">
+    <div className="min-h-screen bg-[#08090D] text-[#F5F5F5]">
       <Navbar />
 
-      <div className="bg-gradient-to-r from-[#1F2533] via-[#2B3148] to-[#1F2533] text-white py-8 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Discover Live <span className="text-rose-500">Experiences</span>
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#08090D] via-[#11131A] to-[#171226] py-10 px-4 sm:px-6 lg:px-8 border-b border-zinc-800/80">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-2xl">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#B5F36D] mb-2">
+              Every event has a story. Every ticket gets you inside.
+            </span>
+            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+              FIND YOUR NEXT{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#B5F36D] via-[#55D6BE] to-[#A78BFA]">
+                UNFORGETTABLE MOMENT.
+              </span>
             </h1>
-            <p className="text-sm text-slate-300 mt-1">
-              Concerts, conferences, sports, and theatre — book your seats instantly
+            <p className="text-sm text-[#9295A1] mt-3">
+              Concerts, conferences, sports, and theatre — instant digital passes with zero overbooking.
             </p>
+            <div className="flex flex-wrap gap-2 mt-5">
+              {(['', 'CONCERT', 'CONFERENCE', 'SPORTS', 'THEATRE'] as const).map((cat) => (
+                <button
+                  key={cat || 'ALL'}
+                  type="button"
+                  onClick={() => {
+                    setCategory(cat);
+                    setPage(1);
+                  }}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+                    category === cat
+                      ? 'bg-[#B5F36D] text-[#050608] font-bold shadow'
+                      : 'bg-[#11131A] text-[#9295A1] border border-zinc-800 hover:border-[#A78BFA]'
+                  }`}
+                >
+                  {cat || 'All Events'}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {(['', 'CONCERT', 'CONFERENCE', 'SPORTS', 'THEATRE'] as const).map((cat) => (
-              <button
-                key={cat || 'ALL'}
-                type="button"
-                onClick={() => {
-                  setCategory(cat);
-                  setPage(1);
-                }}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
-                  category === cat
-                    ? 'bg-rose-600 text-white shadow'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                }`}
-              >
-                {cat || 'All Events'}
-              </button>
-            ))}
+
+          <div className="hidden lg:block w-80 shrink-0 bg-[#050608] border border-[#B5F36D]/50 rounded-3xl p-4 shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-300">
+            <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-[#55D6BE] border-b border-zinc-800 pb-2 mb-3">
+              <span>★ TICKETVERSE PASS</span>
+              <span>VIP ACCESS</span>
+            </div>
+            <p className="font-display font-bold text-lg text-white mb-1">LIVE EXPERIENCES</p>
+            <p className="text-xs text-[#9295A1] mb-3">Instant QR &amp; Atomic Seat Lock</p>
+            <div className="h-6 w-full bg-[repeating-linear-gradient(90deg,#B5F36D_0px,#B5F36D_2px,transparent_2px,transparent_5px)] opacity-80 rounded-sm" />
           </div>
         </div>
       </div>
