@@ -119,6 +119,17 @@ export function BookModal({ event, onClose, onBooked }: BookModalProps) {
               />
             </div>
 
+            <div className="mb-4 rounded-xl border border-dashed border-rose-300 bg-rose-50/60 p-3.5">
+              <div className="flex items-center justify-between text-xs font-semibold text-rose-700 mb-1">
+                <span>E-TICKET PREVIEW</span>
+                <span className="font-mono">{event.eventCode}</span>
+              </div>
+              <p className="text-sm font-bold text-slate-900 truncate">{event.name}</p>
+              <p className="text-xs text-slate-600 truncate">
+                {event.venue} &middot; {new Date(event.dateTime).toLocaleDateString()}
+              </p>
+            </div>
+
             <div className="flex items-center justify-between bg-slate-50 rounded-xl px-4 py-3 mb-5">
               <span className="text-sm font-medium text-slate-600">Total Price</span>
               <span className="text-xl font-bold text-slate-900" data-testid="total-price">

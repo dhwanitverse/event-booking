@@ -63,6 +63,37 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
               </span>
             </p>
           </div>
+
+          {!isSoldOut && event.totalSeats > 0 && (
+            <div className="mt-3">
+              <div className="flex items-center justify-between text-[11px] font-semibold mb-1">
+                <span
+                  className={
+                    event.seatsAvailable / event.totalSeats <= 0.25
+                      ? 'text-rose-600'
+                      : 'text-slate-500'
+                  }
+                >
+                  {event.seatsAvailable / event.totalSeats <= 0.25 ? 'Selling Fast!' : 'Availability'}
+                </span>
+                <span className="text-slate-500">
+                  {Math.round((event.seatsAvailable / event.totalSeats) * 100)}%
+                </span>
+              </div>
+              <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-all ${
+                    event.seatsAvailable / event.totalSeats <= 0.25
+                      ? 'bg-gradient-to-r from-rose-500 to-amber-500'
+                      : 'bg-emerald-500'
+                  }`}
+                  style={{
+                    width: `${Math.min(100, Math.round((event.seatsAvailable / event.totalSeats) * 100))}%`,
+                  }}
+                />
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
