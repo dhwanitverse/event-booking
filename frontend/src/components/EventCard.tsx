@@ -36,7 +36,7 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
             </div>
 
             <div className="flex items-center justify-between gap-2 mb-3">
-              <h2 className="text-base sm:text-lg font-extrabold uppercase tracking-wide border border-indigo-400/60 rounded-tr-2xl rounded-bl-2xl px-3 py-1.5 line-clamp-1 flex-1">
+              <h2 className="text-base sm:text-lg font-extrabold uppercase tracking-wide border border-indigo-400/60 rounded-tr-2xl rounded-bl-2xl px-3 py-1.5 line-clamp-2 flex-1">
                 {event.name}
               </h2>
               <span className="w-8 h-8 rounded-full border border-indigo-400/60 flex items-center justify-center text-rose-400 shrink-0">
@@ -67,13 +67,13 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
             </div>
             <div className="border-x border-rose-400/30 px-1">
               <span className="block text-[10px] text-slate-400">Seats</span>
-              <span className="font-bold text-emerald-300">
+              <span className="font-bold text-emerald-300 tabular-nums">
                 {isSoldOut ? '0' : `${event.seatsAvailable}/${event.totalSeats}`}
               </span>
             </div>
             <div>
               <span className="block text-[10px] text-slate-400">Price</span>
-              <span className="font-extrabold text-white">${event.ticketPrice}</span>
+              <span className="font-extrabold text-white tabular-nums">${event.ticketPrice}</span>
             </div>
           </div>
         </div>

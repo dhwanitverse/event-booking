@@ -132,7 +132,7 @@ export function DashboardPage() {
                   setName(e.target.value);
                   setPage(1);
                 }}
-                className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#0E1320] border border-zinc-700 text-sm text-[#F5F7FA] placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#B5F36D]"
               />
             </div>
 
@@ -145,7 +145,7 @@ export function DashboardPage() {
                 setVenue(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3 py-2 rounded-lg bg-[#0E1320] border border-zinc-700 text-sm text-[#F5F7FA] placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#B5F36D]"
             />
 
             <select
@@ -155,7 +155,7 @@ export function DashboardPage() {
                 setCategory(e.target.value as EventCategory | '');
                 setPage(1);
               }}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3 py-2 rounded-lg bg-[#0E1320] border border-zinc-700 text-sm text-[#F5F7FA] focus:outline-none focus:ring-2 focus:ring-[#B5F36D]"
             >
               <option value="">All Categories</option>
               <option value="CONCERT">Concert</option>
@@ -199,7 +199,7 @@ export function DashboardPage() {
                 setStartDate(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3 py-2 rounded-lg bg-[#0E1320] border border-zinc-700 text-sm text-[#F5F7FA] placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#B5F36D]"
             />
 
             <input
@@ -210,7 +210,7 @@ export function DashboardPage() {
                 setEndDate(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3 py-2 rounded-lg bg-[#0E1320] border border-zinc-700 text-sm text-[#F5F7FA] placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#B5F36D]"
             />
 
             <div className="sm:col-span-2 flex items-center justify-between gap-3">
