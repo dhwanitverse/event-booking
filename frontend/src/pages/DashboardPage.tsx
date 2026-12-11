@@ -70,16 +70,42 @@ export function DashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-100">
       <Navbar />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-6">
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">Upcoming Events</h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Browse and book tickets for upcoming live experiences
-          </p>
+      <div className="bg-gradient-to-r from-[#1F2533] via-[#2B3148] to-[#1F2533] text-white py-8 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Discover Live <span className="text-rose-500">Experiences</span>
+            </h1>
+            <p className="text-sm text-slate-300 mt-1">
+              Concerts, conferences, sports, and theatre — book your seats instantly
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {(['', 'CONCERT', 'CONFERENCE', 'SPORTS', 'THEATRE'] as const).map((cat) => (
+              <button
+                key={cat || 'ALL'}
+                type="button"
+                onClick={() => {
+                  setCategory(cat);
+                  setPage(1);
+                }}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+                  category === cat
+                    ? 'bg-rose-600 text-white shadow'
+                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                }`}
+              >
+                {cat || 'All Events'}
+              </button>
+            ))}
+          </div>
         </div>
+      </div>
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
         <section
           aria-label="Search and filter events"

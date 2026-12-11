@@ -15,17 +15,21 @@ export function Navbar() {
   const linkClass = (path: string) =>
     `px-3 py-2 rounded-lg text-sm font-medium transition ${
       location.pathname === path
-        ? 'bg-indigo-50 text-indigo-700'
-        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+        ? 'bg-rose-600 text-white'
+        : 'text-slate-300 hover:bg-slate-800 hover:text-white'
     }`;
 
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <header className="sticky top-0 z-30 bg-[#1F2533] text-white shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-6">
-          <Link to="/" className="flex items-center gap-2 text-indigo-600 font-bold text-lg">
-            <Ticket className="w-6 h-6" />
-            <span>EventPass</span>
+          <Link to="/" className="flex items-center gap-2 font-extrabold text-xl tracking-tight">
+            <span className="p-1.5 rounded-lg bg-rose-600 text-white">
+              <Ticket className="w-5 h-5" />
+            </span>
+            <span>
+              Event<span className="text-rose-500">Pass</span>
+            </span>
           </Link>
 
           <nav className="flex items-center gap-1" aria-label="Main navigation">
@@ -50,16 +54,16 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="hidden sm:inline text-sm text-slate-600">
+          <span className="hidden sm:inline text-sm text-slate-300">
             {user?.name}{' '}
-            <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-medium">
+            <span className="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-rose-400 font-semibold border border-slate-700">
               {user?.role}
             </span>
           </span>
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-rose-50 hover:text-rose-700 transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-rose-600 hover:text-white transition"
           >
             <LogOut className="w-4 h-4" />
             <span className="hidden sm:inline">Logout</span>
