@@ -20,7 +20,7 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
   const isDisabled = isSoldOut || isStarted;
 
   return (
-    <article className="relative bg-[#11131A] text-[#F5F5F5] rounded-2xl p-6 shadow-xl hover:-translate-y-1 transition-all duration-200 border border-zinc-800 hover:border-[#B5F36D]/60 flex flex-col justify-between overflow-hidden group">
+    <article className="relative w-full h-full bg-[#11131A] text-[#F5F5F5] rounded-2xl p-6 shadow-xl hover:-translate-y-1 transition-all duration-200 border border-zinc-800 hover:border-[#B5F36D]/60 flex flex-col justify-between overflow-hidden group">
       {/* Subtle scalloped top & bottom ticket perforations */}
       <div
         aria-hidden="true"
@@ -48,7 +48,7 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
           </span>
         </div>
 
-        <h2 className="font-display text-xl font-bold text-white mb-2 line-clamp-2 group-hover:text-[#B5F36D] transition-colors">
+        <h2 className="font-display text-xl font-bold text-white mb-2 line-clamp-2 min-h-[3.5rem] group-hover:text-[#B5F36D] transition-colors">
           {event.name}
         </h2>
 
