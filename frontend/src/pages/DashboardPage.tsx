@@ -6,6 +6,7 @@ import { getApiErrorMessage } from '../api/client';
 import { Navbar } from '../components/Navbar';
 import { EventCard } from '../components/EventCard';
 import { BookModal } from '../components/BookModal';
+import { LivingTicketHero } from '../components/LivingTicketHero';
 
 export function DashboardPage() {
   const [events, setEvents] = useState<EventItem[]>([]);
@@ -109,15 +110,7 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div className="hidden lg:block w-80 shrink-0 bg-[#050608] border border-[#B5F36D]/50 rounded-3xl p-4 shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-300">
-            <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-[#55D6BE] border-b border-zinc-800 pb-2 mb-3">
-              <span>★ TICKETVERSE PASS</span>
-              <span>VIP ACCESS</span>
-            </div>
-            <p className="font-display font-bold text-lg text-white mb-1">LIVE EXPERIENCES</p>
-            <p className="text-xs text-[#9295A1] mb-3">Instant QR &amp; Atomic Seat Lock</p>
-            <div className="h-6 w-full bg-[repeating-linear-gradient(90deg,#B5F36D_0px,#B5F36D_2px,transparent_2px,transparent_5px)] opacity-80 rounded-sm" />
-          </div>
+          <LivingTicketHero />
         </div>
       </div>
 
