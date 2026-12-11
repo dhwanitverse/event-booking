@@ -8,7 +8,7 @@ export class BookingsController {
   book = async (req: Request, res: Response): Promise<void> => {
     const booking = await this.bookingsService.bookTickets(
       req.user!.id,
-      req.params.id,
+      String(req.params.id),
       req.body.tickets
     );
     res.status(201).json({ data: booking });
@@ -21,7 +21,7 @@ export class BookingsController {
   };
 
   cancel = async (req: Request, res: Response): Promise<void> => {
-    const booking = await this.bookingsService.cancelBooking(req.user!.id, req.params.id);
+    const booking = await this.bookingsService.cancelBooking(req.user!.id, String(req.params.id));
     res.status(200).json({ data: booking });
   };
 }
