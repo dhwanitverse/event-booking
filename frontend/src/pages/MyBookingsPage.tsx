@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Calendar, MapPin, AlertTriangle } from 'lucide-react';
+import { Calendar, MapPin, AlertTriangle, Download, Printer } from 'lucide-react';
 import { BookingItem } from '../types';
 import { cancelBooking, fetchMyBookings } from '../api/bookings';
 import { getApiErrorMessage } from '../api/client';
@@ -44,6 +44,34 @@ export function MyBookingsPage() {
     } finally {
       setCancelling(false);
     }
+  };
+
+  const handleDownloadIcs = (b: BookingItem) => {
+    const start = new Date(b.event.dateTime);
+    const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+    const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//TICKETVERSE//EventPass//EN',
+      'BEGIN:VEVENT',
+      `UID:${b.id}@ticketverse`,
+      `DTSTAMP:${fmt(new Date())}`,
+      `DTSTART:${fmt(start)}`,
+      `DTEND:${fmt(end)}`,
+      `SUMMARY:${b.event.name} (${b.tickets}x)`,
+      `LOCATION:${b.event.venue}`,
+      `DESCRIPTION:Booking ID: ${b.id} | Code: ${b.event.eventCode}`,
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${b.event.eventCode}-ticket.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -109,15 +137,37 @@ export function MyBookingsPage() {
                     <p className="text-xl font-bold text-slate-900">${b.totalPrice}</p>
                   </div>
 
-                  {b.canCancel && (
-                    <button
-                      type="button"
-                      onClick={() => setCancelTarget(b)}
-                      className="px-4 py-2 rounded-lg text-sm font-semibold border border-rose-300 text-rose-700 hover:bg-rose-50 transition"
-                    >
-                      Cancel Booking
-                    </button>
-                  )}
+                  <div className="flex flex-wrap gap-2">
+                    {b.status === 'CONFIRMED' && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => handleDownloadIcs(b)}
+                          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold border border-zinc-700 text-zinc-200 hover:border-[#B5F36D] hover:text-[#B5F36D] transition"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          .ics
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => window.print()}
+                          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold border border-zinc-700 text-zinc-200 hover:border-[#A78BFA] hover:text-[#A78BFA] transition"
+                        >
+                          <Printer className="w-3.5 h-3.5" />
+                          Print
+                        </button>
+                      </>
+                    )}
+                    {b.canCancel && (
+                      <button
+                        type="button"
+                        onClick={() => setCancelTarget(b)}
+                        className="px-4 py-2 rounded-lg text-sm font-semibold border border-rose-500/60 text-rose-400 hover:bg-rose-950/50 transition"
+                      >
+                        Cancel Booking
+                      </button>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
