@@ -70,7 +70,7 @@ export function DashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100">
+    <div className="min-h-screen bg-[#0B0D12] text-slate-100">
       <Navbar />
 
       <div className="bg-gradient-to-r from-[#1F2533] via-[#2B3148] to-[#1F2533] text-white py-8 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
@@ -109,7 +109,7 @@ export function DashboardPage() {
 
         <section
           aria-label="Search and filter events"
-          className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm"
+          className="bg-[#141821] rounded-2xl border border-slate-800 p-4 sm:p-5 mb-6 shadow-sm"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="relative">

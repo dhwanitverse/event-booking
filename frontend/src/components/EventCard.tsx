@@ -22,8 +22,8 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
   return (
     <article className="relative bg-[#0F1115] text-white rounded-3xl p-3.5 shadow-xl hover:-translate-y-1 transition-all duration-200 border border-slate-800 overflow-hidden">
       {/* Outer left & right ticket notches */}
-      <span className="w-5 h-5 rounded-full bg-slate-100 absolute -left-2.5 top-1/2 -translate-y-1/2 z-10" />
-      <span className="w-5 h-5 rounded-full bg-slate-100 absolute -right-2.5 top-1/2 -translate-y-1/2 z-10" />
+      <span className="w-5 h-5 rounded-full bg-[#0B0D12] absolute -left-2.5 top-1/2 -translate-y-1/2 z-10" />
+      <span className="w-5 h-5 rounded-full bg-[#0B0D12] absolute -right-2.5 top-1/2 -translate-y-1/2 z-10" />
 
       <div className="flex flex-col sm:flex-row items-stretch">
         {/* Main Ticket Body */}
