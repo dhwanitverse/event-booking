@@ -7,6 +7,7 @@ import { Navbar } from '../components/Navbar';
 import { EventCard } from '../components/EventCard';
 import { BookModal } from '../components/BookModal';
 import { LivingTicketHero } from '../components/LivingTicketHero';
+import { Footer } from '../components/Footer';
 
 export function DashboardPage() {
   const [events, setEvents] = useState<EventItem[]>([]);
@@ -253,9 +254,11 @@ export function DashboardPage() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory">
               {events.map((ev) => (
-                <EventCard key={ev.id} event={ev} onBookClick={setSelectedEvent} />
+                <div key={ev.id} className="w-[310px] sm:w-[330px] shrink-0 snap-start flex">
+                  <EventCard event={ev} onBookClick={setSelectedEvent} />
+                </div>
               ))}
             </div>
 
@@ -293,6 +296,8 @@ export function DashboardPage() {
           onBooked={loadEvents}
         />
       )}
+
+      <Footer />
     </div>
   );
 }
