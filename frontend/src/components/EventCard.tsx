@@ -1,5 +1,12 @@
 import { ArrowUpRight, Calendar, MapPin, Users } from 'lucide-react';
-import { EventItem } from '../types';
+import { EventCategory, EventItem } from '../types';
+
+const categoryImages: Record<EventCategory, string> = {
+  CONCERT: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80',
+  CONFERENCE: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80',
+  SPORTS: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80',
+  THEATRE: 'https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=80',
+};
 
 interface EventCardProps {
   event: EventItem;
@@ -25,11 +32,20 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
       />
 
       <div className="pt-2">
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full border border-[#B5F36D]/50 text-[#B5F36D]">
+        <div className="relative h-36 -mx-6 -mt-8 mb-4 overflow-hidden">
+          <img
+            src={categoryImages[event.category]}
+            alt={event.name}
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#11131A] via-[#11131A]/30 to-transparent" />
+          <span className="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#08090D]/80 backdrop-blur border border-[#B5F36D]/60 text-[#B5F36D]">
             {event.category}
           </span>
-          <span className="text-[11px] font-mono text-[#9295A1]">{event.eventCode}</span>
+          <span className="absolute top-4 right-4 text-[11px] font-mono px-2 py-0.5 rounded bg-[#08090D]/80 text-zinc-300">
+            {event.eventCode}
+          </span>
         </div>
 
         <h2 className="font-display text-xl font-bold text-white mb-2 line-clamp-2 group-hover:text-[#B5F36D] transition-colors">
