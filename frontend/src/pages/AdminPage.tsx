@@ -232,7 +232,7 @@ export function AdminPage() {
             Events & Inventory
           </button>
           <Link
-            to="/dashboard"
+            to="/"
             className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/50 text-sm font-medium transition-colors"
           >
             <ExternalLink className="h-4 w-4" />
@@ -269,7 +269,7 @@ export function AdminPage() {
 
           <div className="flex items-center gap-3">
             <Link
-              to="/dashboard"
+              to="/"
               className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-700 text-xs font-medium text-zinc-300 hover:text-white"
             >
               <ExternalLink className="h-3.5 w-3.5" />
