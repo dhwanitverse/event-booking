@@ -1,3 +1,137 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --tv-bg: #08090D;
+    --tv-bg-secondary: #11131A;
+    --tv-card: #15171D;
+    --tv-ticket: #050608;
+    --tv-accent-lime: #B5F36D;
+    --tv-accent-purple: #A78BFA;
+    --tv-accent-teal: #55D6BE;
+    --tv-text: #F5F5F5;
+    --tv-text-muted: #9295A1;
+  }
+
+  body {
+    background-color: var(--tv-bg);
+    color: var(--tv-text);
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .ticket-surface {
+    background-color: #050608;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .neon-border-lime {
+    border-color: rgba(181, 243, 109, 0.45);
+    box-shadow: 0 0 24px -6px rgba(181, 243, 109, 0.22);
+  }
+
+  .neon-border-purple {
+    border-color: rgba(167, 139, 250, 0.45);
+    box-shadow: 0 0 24px -6px rgba(167, 139, 250, 0.22);
+  }
+
+  .perforation-line-x {
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.16) 0,
+      rgba(255, 255, 255, 0.16) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+    height: 1px;
+  }
+
+  .perforation-line-y {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.16) 0,
+      rgba(255, 255, 255, 0.16) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+    width: 1px;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/*
+  From Uiverse.io by mobinkakei - https://uiverse.io/mobinkakei/loud-parrot-63
+  MIT License, Copyright (c) mobinkakei (Mobeen)
+*/
+.tv-cube-pattern {
+  width: 100%;
+  height: 100%;
+  --u: 5px;
+  --c1: #ededee;
+  --c2: #000000;
+  --c3: #1e1e1e;
+  --gp: 50% / calc(var(--u) * 16.9) calc(var(--u) * 12.8);
+  background:
+    conic-gradient(from 122deg at 50% 85.15%, var(--c2) 0 58deg, var(--c3) 0 116deg, #fff0 0 100%) var(--gp),
+    conic-gradient(from 122deg at 50% 72.5%, var(--c1) 0 116deg, #fff0 0 100%) var(--gp),
+    conic-gradient(from 58deg at 82.85% 50%, var(--c3) 0 64deg, #fff0 0 100%) var(--gp),
+    conic-gradient(from 58deg at 66.87% 50%, var(--c1) 0 64deg, var(--c2) 0 130deg, #fff0 0 100%) var(--gp),
+    conic-gradient(from 238deg at 17.15% 50%, var(--c2) 0 64deg, #fff0 0 100%) var(--gp),
+    conic-gradient(from 172deg at 33.13% 50%, var(--c3) 0 66deg, var(--c1) 0 130deg, #fff0 0 100%) var(--gp),
+    linear-gradient(98deg, var(--c3) 0 15%, #fff0 calc(15% + 1px) 100%) var(--gp),
+    linear-gradient(-98deg, var(--c2) 0 15%, #fff0 calc(15% + 1px) 100%) var(--gp),
+    conic-gradient(from -58deg at 50.25% 14.85%, var(--c3) 0 58deg, var(--c2) 0 116deg, #fff0 0 100%) var(--gp),
+    conic-gradient(from -58deg at 50% 28.125%, var(--c1) 0 116deg, #fff0 0 100%) var(--gp),
+    linear-gradient(90deg, var(--c2) 0 50%, var(--c3) 0 100%) var(--gp);
+}
+
+/*
+  From Uiverse.io by csemszepp - https://uiverse.io/csemszepp/serious-cobra-89
+  MIT License, Copyright (c) csemszepp
+*/
+.tv-grid-pattern {
+  width: 100%;
+  height: 100%;
+  --s: 100px;
+  --_g: #0000 90deg, #366 0;
+  background:
+    conic-gradient(from 90deg at 2px 2px, var(--_g)),
+    conic-gradient(from 90deg at 1px 1px, var(--_g));
+  background-size: var(--s) var(--s), calc(var(--s) / 5) calc(var(--s) / 5);
+}
+
+@keyframes tv-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.tv-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tv-marquee 55s linear infinite;
+}
+
+.tv-marquee-track:hover {
+  animation-play-state: paused;
+}

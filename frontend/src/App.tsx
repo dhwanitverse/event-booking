@@ -1,32 +1,79 @@
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
+import { VenuzaLoader } from './components/VenuzaLoader';
 import { AdminRoute, ProtectedRoute } from './components/RouteGuards';
+import { HomePage } from './pages/HomePage';
+import { ExploreEventsPage } from './pages/ExploreEventsPage';
+import { CategoriesPage } from './pages/CategoriesPage';
+import { EventDetailsPage } from './pages/EventDetailsPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
-import { DashboardPage } from './pages/DashboardPage';
-import { EventDetailsPage } from './pages/EventDetailsPage';
+import { ForgotPasswordPage, ResetPasswordPage, EmailVerificationPage } from './pages/PasswordRecoveryPages';
+import { CheckoutPage } from './pages/CheckoutPage';
+import { BookingConfirmationPage } from './pages/BookingConfirmationPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
+import { WishlistPage, ProfilePage } from './pages/UserPages';
 import { AdminPage } from './pages/AdminPage';
+import { QrCheckinPage } from './pages/QrCheckinPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage, HelpPage, PrivacyPage, TermsPage, RefundPolicyPage, MaintenancePage } from './pages/StaticPages';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export function App() {
+  const [booting, setBooting] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setBooting(false), 750);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (booting) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#08090D] text-[#F5F5F5]">
+        <VenuzaLoader />
+      </div>
+    );
+  }
+
   return (
     <AuthProvider>
       <ToastProvider>
         <BrowserRouter>
           <Routes>
+            {/* Public Routes */}
+            <Route path="/" element={<HomePage />} />
+            <Route path="/events" element={<ExploreEventsPage />} />
+            <Route path="/search" element={<ExploreEventsPage title="Search Events" />} />
+            <Route path="/categories" element={<CategoriesPage />} />
+            <Route path="/events/:id" element={<EventDetailsPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
+            <Route path="/verify-email" element={<EmailVerificationPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/help" element={<HelpPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/refund-policy" element={<RefundPolicyPage />} />
+            <Route path="/maintenance" element={<MaintenancePage />} />
 
+            {/* Protected User Routes */}
             <Route element={<ProtectedRoute />}>
-              <Route path="/" element={<DashboardPage />} />
-              <Route path="/events/:id" element={<EventDetailsPage />} />
+              <Route path="/checkout/:eventId" element={<CheckoutPage />} />
+              <Route path="/booking-confirmation/:bookingId" element={<BookingConfirmationPage />} />
               <Route path="/my-bookings" element={<MyBookingsPage />} />
+              <Route path="/wishlist" element={<WishlistPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
             </Route>
 
+            {/* Admin Routes */}
             <Route element={<AdminRoute />}>
               <Route path="/admin" element={<AdminPage />} />
+              <Route path="/admin/check-in" element={<QrCheckinPage />} />
             </Route>
 
             <Route path="*" element={<NotFoundPage />} />

@@ -23,6 +23,9 @@ export interface BookingsRepositoryPort {
   bookTicketsAtomic(userId: string, eventId: string, tickets: number): Promise<BookingRecord>;
   findUserBookings(userId: string, status?: BookingStatus): Promise<BookingRecord[]>;
   cancelBookingAtomic(userId: string, bookingId: string): Promise<BookingRecord>;
+  findBookingForVerification?(bookingId: string): Promise<(BookingRecord & {
+    user?: { name: string; email: string };
+  }) | null>;
 }
 
 function serializeBooking(booking: BookingRecord, includeCanCancel = false) {
@@ -71,5 +74,41 @@ export class BookingsService {
   async cancelBooking(userId: string, bookingId: string) {
     const cancelled = await this.bookingsRepo.cancelBookingAtomic(userId, bookingId);
     return serializeBooking(cancelled);
+  }
+
+  async verifyTicket(rawCode: string) {
+    const trimmed = rawCode.trim();
+    const parts = trimmed.startsWith('TICKETVERSE:') ? trimmed.split(':') : [trimmed];
+    const bookingId = (parts[1] || parts[0] || '').trim();
+
+    if (!/^[a-f\d]{24}$/i.test(bookingId) || !this.bookingsRepo.findBookingForVerification) {
+      return {
+        valid: false,
+        status: 'INVALID',
+        message: 'Invalid QR code or booking ID format.',
+      };
+    }
+
+    const booking = await this.bookingsRepo.findBookingForVerification(bookingId);
+    if (!booking) {
+      return {
+        valid: false,
+        status: 'NOT_FOUND',
+        message: 'No booking found for this ticket.',
+      };
+    }
+
+    const isConfirmed = booking.status === BookingStatus.CONFIRMED;
+    return {
+      valid: isConfirmed,
+      status: booking.status,
+      message: isConfirmed
+        ? `Valid pass for ${booking.tickets} ${booking.tickets === 1 ? 'attendee' : 'attendees'}.`
+        : 'This booking has been cancelled.',
+      booking: {
+        ...serializeBooking(booking, false),
+        holder: booking.user || null,
+      },
+    };
   }
 }

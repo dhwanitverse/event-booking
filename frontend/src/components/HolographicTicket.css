@@ -1,0 +1,83 @@
+/*
+  From Uiverse.io by dexter-st - https://uiverse.io/dexter-st/slippery-bird-76
+  MIT License, Copyright (c) dexter-st
+*/
+
+@keyframes tv-holo-float {
+  0%, 100% {
+    transform: translateY(0px) rotateX(2deg) rotateY(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotateX(-2deg) rotateY(2deg);
+  }
+}
+
+@keyframes tv-holo-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.tv-holo-wrapper {
+  perspective: 1200px;
+}
+
+.tv-holo-ticket {
+  position: relative;
+  border-radius: 24px;
+  padding: 2px;
+  background: linear-gradient(
+    125deg,
+    #b5f36d,
+    #55d6be,
+    #a78bfa,
+    #f472b6,
+    #b5f36d
+  );
+  background-size: 300% 300%;
+  animation:
+    tv-holo-gradient 7s ease infinite,
+    tv-holo-float 6s ease-in-out infinite;
+  box-shadow:
+    0 24px 60px -15px rgba(167, 139, 250, 0.35),
+    0 0 32px -10px rgba(181, 243, 109, 0.25);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.tv-holo-ticket:hover {
+  animation-play-state: paused;
+  transform: translateY(-4px) scale(1.01);
+  box-shadow:
+    0 30px 70px -12px rgba(167, 139, 250, 0.5),
+    0 0 40px -8px rgba(181, 243, 109, 0.4);
+}
+
+.tv-holo-surface {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #050608;
+}
+
+.tv-holo-shimmer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(181, 243, 109, 0.5) 36%,
+    rgba(85, 214, 190, 0.5) 48%,
+    rgba(167, 139, 250, 0.5) 60%,
+    transparent 78%
+  );
+  background-size: 250% 250%;
+  animation: tv-holo-gradient 5s linear infinite;
+}

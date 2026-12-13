@@ -1,0 +1,68 @@
+/*
+  From Uiverse.io by ilkhoeri - https://uiverse.io/ilkhoeri/swift-panda-38
+  MIT License, Copyright (c) ilkhoeri (ilkhoeri)
+*/
+
+.tv-ilk-wrapper {
+  width: 100%;
+  height: 360px;
+  position: relative;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.tv-ilk-inner {
+  --w: 115px;
+  --h: 165px;
+  --translateZ: calc((var(--w) + var(--h)) + 15px);
+  --rotateX: -12deg;
+  --perspective: 1000px;
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  top: 22%;
+  left: calc(50% - (var(--w) / 2));
+  z-index: 2;
+  transform-style: preserve-3d;
+  transform: perspective(var(--perspective));
+  animation: tv-ilk-rotating 24s linear infinite;
+}
+
+.tv-ilk-inner:hover {
+  animation-play-state: paused;
+}
+
+@keyframes tv-ilk-rotating {
+  from {
+    transform: perspective(var(--perspective)) rotateX(var(--rotateX)) rotateY(0);
+  }
+  to {
+    transform: perspective(var(--perspective)) rotateX(var(--rotateX)) rotateY(1turn);
+  }
+}
+
+.tv-ilk-card {
+  position: absolute;
+  border: 2px solid rgba(var(--color-card), 0.9);
+  border-radius: 14px;
+  overflow: hidden;
+  inset: 0;
+  transform: rotateY(calc((360deg / var(--quantity)) * var(--index)))
+    translateZ(var(--translateZ));
+  background: #050608;
+}
+
+.tv-ilk-img {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: radial-gradient(
+    circle,
+    rgba(var(--color-card), 0.15) 0%,
+    rgba(var(--color-card), 0.45) 80%,
+    rgba(var(--color-card), 0.75) 100%
+  );
+}

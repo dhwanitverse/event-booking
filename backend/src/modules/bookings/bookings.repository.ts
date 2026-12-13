@@ -101,6 +101,29 @@ export class BookingsRepository implements BookingsRepositoryPort {
     });
   }
 
+  async findBookingForVerification(bookingId: string) {
+    return this.prisma.booking.findUnique({
+      where: { id: bookingId },
+      include: {
+        event: {
+          select: {
+            id: true,
+            eventCode: true,
+            name: true,
+            venue: true,
+            dateTime: true,
+          },
+        },
+        user: {
+          select: {
+            name: true,
+            email: true,
+          },
+        },
+      },
+    });
+  }
+
   async cancelBookingAtomic(userId: string, bookingId: string) {
     return withWriteConflictRetry(() =>
       this.prisma.$transaction(async (tx) => {

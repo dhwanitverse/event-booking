@@ -1,181 +1,183 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Sparkles, Ticket } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail, Ticket } from 'lucide-react';
 import { loginUser } from '../api/auth';
 import { getApiErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { QRCode } from '../components/QRCode';
+import { Barcode } from '../components/Barcode';
 
 const loginSchema = z.object({
-  email: z.string().email('Enter a valid email address'),
+  email: z.string().email('Please enter a valid email address'),
   password: z.string().min(1, 'Password is required'),
 });
 
-type LoginFormValues = z.infer<typeof loginSchema>;
+type LoginForm = z.infer<typeof loginSchema>;
 
-export function LoginPage() {
+export const LoginPage: React.FC = () => {
+  const navigate = useNavigate();
   const { login } = useAuth();
   const { showToast } = useToast();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [serverError, setServerError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [apiError, setApiError] = useState<string | null>(null);
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<LoginFormValues>({
+  } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
   });
 
-  const onSubmit = async (values: LoginFormValues) => {
-    setServerError(null);
+  const onSubmit = async (data: LoginForm) => {
+    setApiError(null);
     try {
-      const { user, token } = await loginUser(values);
-      login(user, token);
-      showToast(`Welcome back, ${user.name}!`);
-      const from = (location.state as { from?: string } | null)?.from || '/';
-      navigate(from, { replace: true });
+      const res = await loginUser(data);
+      login(res.user, res.token);
+      showToast(`Welcome back, ${res.user.name}!`, 'success');
+      navigate('/');
     } catch (err) {
-      setServerError(getApiErrorMessage(err, 'Invalid email or password'));
+      setApiError(getApiErrorMessage(err, 'Invalid email or password'));
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#08090D] text-[#F5F5F5] grid grid-cols-1 lg:grid-cols-2">
-      {/* Left Cinematic Ticket Showcase */}
-      <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-[#08090D] via-[#121024] to-[#1B1330] border-r border-zinc-800/80 relative overflow-hidden">
-        <div className="flex items-center gap-2.5 font-display font-bold text-2xl tracking-tight">
-          <span className="p-2 rounded-xl bg-[#B5F36D] text-[#050608]">
-            <Ticket className="w-6 h-6" />
-          </span>
-          <span>
-            TICKET<span className="text-[#B5F36D]">VERSE</span>
-          </span>
-        </div>
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#08090D] text-[#F5F5F5]">
+      {/* Left Ticket Illustration Panel */}
+      <div className="hidden lg:flex lg:col-span-6 relative overflow-hidden bg-[#11131A] border-r border-white/10 p-12 flex-col justify-between">
+        <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#A78BFA]/20 blur-[100px]" />
+        <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#B5F36D]/15 blur-[100px]" />
 
-        <div className="my-auto space-y-8">
-          <div>
-            <h1 className="font-display text-5xl font-bold tracking-tight leading-tight">
-              WELCOME <span className="text-[#B5F36D]">BACK.</span>
-            </h1>
-            <p className="text-[#9295A1] mt-3 text-base max-w-md">
-              Your next unforgettable experience is waiting.
-            </p>
-          </div>
+        <Link to="/" className="relative inline-flex items-center">
+          <span className="font-display text-xl font-bold tracking-[0.14em] text-[#748BFF]">
+            VENUZA
+          </span>
+        </Link>
 
-          <div className="relative bg-[#050608] border border-[#B5F36D]/50 rounded-3xl p-5 max-w-md shadow-2xl -rotate-1 hover:rotate-0 transition-transform duration-300">
-            <span className="w-5 h-5 rounded-full bg-[#121024] absolute -left-2.5 top-1/2 -translate-y-1/2" />
-            <span className="w-5 h-5 rounded-full bg-[#121024] absolute -right-2.5 top-1/2 -translate-y-1/2" />
-            <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#55D6BE] border-b border-zinc-800 pb-2 mb-3">
-              <span className="inline-flex items-center gap-1">
-                <Sparkles className="w-3 h-3" /> TICKETVERSE PASS
-              </span>
-              <span>ALL ACCESS</span>
+        <div className="relative mx-auto w-full max-w-md rounded-3xl border border-[#B5F36D]/40 bg-[#050608] p-7 shadow-[0_24px_60px_-15px_rgba(167,139,250,0.3)]">
+          <div className="h-1 w-full rounded-full bg-gradient-to-r from-[#B5F36D] via-[#55D6BE] to-[#A78BFA] mb-5" />
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#B5F36D]">
+            VIP ACCESS PASS
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold text-[#F5F5F5]">
+            Every Event Has a Story.
+          </h2>
+          <p className="mt-1 text-sm text-[#9295A1]">
+            Sign in to access your digital tickets, wishlist, and instant checkout.
+          </p>
+          <div className="my-5 perforation-line-x" />
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex-1 text-[#9295A1]/70">
+              <Barcode value="TICKETVERSE-LOGIN-PASS" height={28} />
             </div>
-            <p className="font-display text-xl font-bold text-white mb-1">
-              LIVE CONCERTS &amp; EVENTS
-            </p>
-            <p className="text-xs text-[#9295A1] mb-4">Instant Digital Entry &middot; Atomic Seat Lock</p>
-            <div className="h-6 w-full bg-[repeating-linear-gradient(90deg,#B5F36D_0px,#B5F36D_2px,transparent_2px,transparent_5px)] opacity-80 rounded-sm" />
+            <QRCode value="TICKETVERSE-AUTH" size={68} />
           </div>
         </div>
 
-        <p className="text-xs text-[#9295A1]">
-          Every event has a story. Every ticket gets you inside.
+        <p className="relative text-xs text-[#9295A1]">
+          Every Ticket Gets You Inside.
         </p>
       </div>
 
-      {/* Right Login Form */}
-      <div className="flex items-center justify-center px-4 py-12 sm:px-8">
-        <div className="w-full max-w-md bg-[#11131A] rounded-3xl shadow-2xl border border-zinc-800 p-8">
-          <div className="flex items-center gap-2.5 mb-6 lg:hidden">
-            <span className="p-2 rounded-xl bg-[#B5F36D] text-[#050608]">
-              <Ticket className="w-5 h-5" />
-            </span>
-            <span className="font-display font-bold text-xl">
-              TICKET<span className="text-[#B5F36D]">VERSE</span>
-            </span>
+      {/* Right Form Panel */}
+      <div className="lg:col-span-6 flex items-center justify-center p-6 sm:p-12">
+        <div className="w-full max-w-md space-y-6">
+          <div>
+            <Link to="/" className="lg:hidden inline-flex items-center gap-2 mb-6">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#B5F36D] text-[#08090D]">
+                <Ticket className="h-4 w-4" />
+              </div>
+              <span className="font-display text-base font-bold">
+                TICKET<span className="text-[#B5F36D]">VERSE</span>
+              </span>
+            </Link>
+            <h1 className="font-display text-3xl font-bold text-[#F5F5F5]">Sign In</h1>
+            <p className="mt-1.5 text-sm text-[#9295A1]">
+              Welcome back. Enter your credentials to continue.
+            </p>
           </div>
 
-          <h2 className="font-display text-2xl font-bold text-white mb-1">Sign in</h2>
-          <p className="text-sm text-[#9295A1] mb-6">Access your tickets and upcoming events</p>
-
-          {serverError && (
-            <div
-              role="alert"
-              className="mb-4 rounded-xl bg-rose-950/50 border border-rose-800 px-4 py-3 text-sm text-rose-300"
-            >
-              {serverError}
+          {apiError && (
+            <div role="alert" className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+              {apiError}
             </div>
           )}
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+          <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-zinc-300 mb-1">
-                Email
+              <label htmlFor="email" className="block text-xs font-medium text-[#9295A1] mb-1.5">
+                Email Address
               </label>
-              <input
-                id="email"
-                type="email"
-                autoComplete="email"
-                {...register('email')}
-                className="w-full rounded-xl bg-[#08090D] border border-zinc-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#B5F36D]"
-                placeholder="you@example.com"
-              />
+              <div className="relative">
+                <Mail className="absolute left-3.5 top-3 h-4 w-4 text-[#9295A1]" />
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  {...register('email')}
+                  placeholder="you@example.com"
+                  className="w-full rounded-xl border border-white/10 bg-[#15171D] pl-10 pr-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#9295A1] focus:border-[#B5F36D] focus:outline-none"
+                />
+              </div>
               {errors.email && (
-                <p className="mt-1 text-xs text-rose-400">{errors.email.message}</p>
+                <p className="mt-1 text-xs text-red-400">{errors.email.message}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-zinc-300 mb-1">
-                Password
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label htmlFor="password" className="block text-xs font-medium text-[#9295A1]">
+                  Password
+                </label>
+                <Link to="/forgot-password" className="text-xs text-[#A78BFA] hover:underline">
+                  Forgot password?
+                </Link>
+              </div>
               <div className="relative">
+                <Lock className="absolute left-3.5 top-3 h-4 w-4 text-[#9295A1]" />
                 <input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="current-password"
                   {...register('password')}
-                  className="w-full rounded-xl bg-[#08090D] border border-zinc-700 px-3.5 py-2.5 pr-10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#B5F36D]"
                   placeholder="••••••••"
+                  className="w-full rounded-xl border border-white/10 bg-[#15171D] pl-10 pr-10 py-2.5 text-sm text-[#F5F5F5] placeholder-[#9295A1] focus:border-[#B5F36D] focus:outline-none"
                 />
                 <button
                   type="button"
-                  onClick={() => setShowPassword((s) => !s)}
+                  onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-3 top-2.5 text-zinc-400 hover:text-white"
+                  className="absolute right-3 top-2.5 text-[#9295A1] hover:text-[#F5F5F5]"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
               {errors.password && (
-                <p className="mt-1 text-xs text-rose-400">{errors.password.message}</p>
+                <p className="mt-1 text-xs text-red-400">{errors.password.message}</p>
               )}
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-xl bg-[#B5F36D] py-2.5 text-sm font-extrabold text-[#050608] hover:bg-[#a3e655] focus:outline-none focus:ring-2 focus:ring-[#B5F36D] disabled:opacity-60 transition"
+              className="w-full rounded-xl bg-[#B5F36D] py-3 text-sm font-semibold text-[#08090D] hover:bg-[#c5f788] disabled:opacity-50 transition"
             >
-              {isSubmitting ? 'Signing in...' : 'Sign in'}
+              {isSubmitting ? 'Signing In...' : 'Sign In'}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-[#9295A1]">
+          <p className="text-center text-sm text-[#9295A1]">
             Don&apos;t have an account?{' '}
             <Link to="/register" className="font-semibold text-[#B5F36D] hover:underline">
-              Create one
+              Create Account
             </Link>
           </p>
         </div>
       </div>
     </div>
   );
-}
+};

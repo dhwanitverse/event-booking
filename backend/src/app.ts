@@ -55,7 +55,7 @@ export function createApp(config: AppConfig) {
 
   const authRateLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: config.nodeEnv === 'test' ? 1000 : 20,
+    max: config.nodeEnv === 'production' ? 20 : 1000,
     standardHeaders: true,
     legacyHeaders: false,
     message: {

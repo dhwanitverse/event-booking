@@ -1,218 +1,139 @@
-import { useState, useEffect, useCallback } from 'react';
-import { Calendar, MapPin, AlertTriangle, Download, Printer } from 'lucide-react';
-import { BookingItem } from '../types';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Ticket, XCircle } from 'lucide-react';
+import { MainLayout } from '../layouts/MainLayout';
 import { cancelBooking, fetchMyBookings } from '../api/bookings';
 import { getApiErrorMessage } from '../api/client';
-import { Navbar } from '../components/Navbar';
+import { BookingItem, BookingStatus } from '../types';
+import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { DigitalTicket } from '../components/DigitalTicket';
+import { EmptyState, ErrorState } from '../components/StateViews';
+import { VenuzaLoader } from '../components/VenuzaLoader';
 
-export function MyBookingsPage() {
+export const MyBookingsPage: React.FC = () => {
+  const { user } = useAuth();
   const { showToast } = useToast();
+  const navigate = useNavigate();
+
   const [bookings, setBookings] = useState<BookingItem[]>([]);
+  const [filter, setFilter] = useState<BookingStatus | 'ALL'>('ALL');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [cancelTarget, setCancelTarget] = useState<BookingItem | null>(null);
-  const [cancelling, setCancelling] = useState(false);
+  const [cancellingId, setCancellingId] = useState<string | null>(null);
 
-  const loadBookings = useCallback(async () => {
+  const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await fetchMyBookings();
-      setBookings(data);
+      const data = await fetchMyBookings(filter === 'ALL' ? undefined : filter);
+      setBookings(
+        filter === 'ALL' ? data.filter((b) => b.status !== 'CANCELLED') : data
+      );
     } catch (err) {
       setError(getApiErrorMessage(err, 'Failed to load your bookings'));
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [filter]);
 
   useEffect(() => {
-    loadBookings();
-  }, [loadBookings]);
+    load();
+  }, [load]);
 
-  const handleConfirmCancel = async () => {
-    if (!cancelTarget) return;
-    setCancelling(true);
+  const handleCancel = async (id: string) => {
+    setCancellingId(id);
     try {
-      await cancelBooking(cancelTarget.id);
-      showToast('Booking cancelled and seats restored');
-      setCancelTarget(null);
-      await loadBookings();
+      await cancelBooking(id);
+      showToast('Booking cancelled and seats restored.', 'success');
+      load();
     } catch (err) {
-      showToast(getApiErrorMessage(err, 'Could not cancel booking'), 'error');
+      showToast(getApiErrorMessage(err, 'Failed to cancel booking'), 'error');
     } finally {
-      setCancelling(false);
+      setCancellingId(null);
     }
   };
 
-  const handleDownloadIcs = (b: BookingItem) => {
-    const start = new Date(b.event.dateTime);
-    const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
-    const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//TICKETVERSE//EventPass//EN',
-      'BEGIN:VEVENT',
-      `UID:${b.id}@ticketverse`,
-      `DTSTAMP:${fmt(new Date())}`,
-      `DTSTART:${fmt(start)}`,
-      `DTEND:${fmt(end)}`,
-      `SUMMARY:${b.event.name} (${b.tickets}x)`,
-      `LOCATION:${b.event.venue}`,
-      `DESCRIPTION:Booking ID: ${b.id} | Code: ${b.event.eventCode}`,
-      'END:VEVENT',
-      'END:VCALENDAR',
-    ].join('\r\n');
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${b.event.eventCode}-ticket.ics`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   return (
-    <div className="min-h-screen bg-[#0B0D12] text-slate-100">
-      <Navbar />
+    <MainLayout>
+      <div className="relative overflow-hidden min-h-[70vh]">
+        <div className="pointer-events-none absolute inset-0 tv-grid-pattern opacity-15" />
+        <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="font-display text-3xl font-bold text-[#F5F5F5]">My Tickets</h1>
+            <p className="mt-1 text-sm text-[#9295A1]">
+              View your digital passes, upcoming events, and booking history.
+            </p>
+          </div>
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-white mb-6">My Bookings</h1>
-
-        {loading ? (
-          <div className="space-y-4">
-            {[1, 2].map((n) => (
-              <div key={n} className="h-32 rounded-2xl bg-white border border-slate-200 animate-pulse" />
+          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#11131A] p-1">
+            {(['ALL', 'CONFIRMED', 'CANCELLED'] as const).map((status) => (
+              <button
+                key={status}
+                type="button"
+                onClick={() => setFilter(status)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                  filter === status
+                    ? 'bg-[#B5F36D] text-[#08090D] font-semibold'
+                    : 'text-[#9295A1] hover:text-[#F5F5F5]'
+                }`}
+              >
+                {status === 'ALL' ? 'All' : status === 'CONFIRMED' ? 'Confirmed' : 'Cancelled'}
+              </button>
             ))}
           </div>
+        </div>
+
+        {loading ? (
+          <VenuzaLoader label="Loading your tickets..." />
         ) : error ? (
-          <div role="alert" className="rounded-xl bg-rose-50 border border-rose-200 p-6 text-rose-700">
-            {error}
-          </div>
+          <ErrorState message={error} onRetry={load} />
         ) : bookings.length === 0 ? (
-          <div className="rounded-2xl bg-white border border-slate-200 p-12 text-center text-slate-600">
-            You have no bookings yet.
-          </div>
+          <EmptyState
+            title="No tickets found"
+            description="You haven't booked any events matching this filter yet."
+            actionLabel="Explore Events"
+            onAction={() => navigate('/events')}
+          />
         ) : (
-          <div className="space-y-4">
-            {bookings.map((b) => (
-              <article
-                key={b.id}
-                className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-              >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
-                        b.status === 'CONFIRMED'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-slate-200 text-slate-700'
-                      }`}
+          <div className="space-y-6">
+            {bookings.map((booking) => (
+              <div key={booking.id} className="space-y-2">
+                <DigitalTicket
+                  booking={booking}
+                  holderName={user?.name || 'Ticket Holder'}
+                  compact
+                />
+                <div className="flex flex-wrap items-center justify-end gap-3 px-2">
+                  {booking.status === 'CONFIRMED' && (
+                    <Link
+                      to={`/booking-confirmation/${booking.id}`}
+                      state={{ booking }}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B5F36D] hover:underline"
                     >
-                      {b.status}
-                    </span>
-                    <span className="text-xs font-mono text-slate-400">{b.event.eventCode}</span>
-                  </div>
-                  <h2 className="text-lg font-bold text-slate-900">{b.event.name}</h2>
-                  <p className="text-sm text-slate-600 flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-slate-400" />
-                    {b.event.venue}
-                  </p>
-                  <p className="text-sm text-slate-600 flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-slate-400" />
-                    {new Date(b.event.dateTime).toLocaleString()}
-                  </p>
-                  <p className="text-xs text-slate-400">
-                    Booked on {new Date(b.bookedAt).toLocaleString()}
-                  </p>
+                      <Ticket className="h-3.5 w-3.5" />
+                      Open Full Pass / Print
+                    </Link>
+                  )}
+                  {booking.status === 'CONFIRMED' && booking.canCancel !== false && (
+                    <button
+                      type="button"
+                      disabled={cancellingId === booking.id}
+                      onClick={() => handleCancel(booking.id)}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-red-400 hover:text-red-300 disabled:opacity-40"
+                    >
+                      <XCircle className="h-3.5 w-3.5" />
+                      {cancellingId === booking.id ? 'Cancelling...' : 'Cancel Booking'}
+                    </button>
+                  )}
                 </div>
-
-                <div className="flex sm:flex-col items-center sm:items-end justify-between gap-3">
-                  <div className="text-left sm:text-right">
-                    <p className="text-sm text-slate-600">
-                      {b.tickets} ticket{b.tickets === 1 ? '' : 's'}
-                    </p>
-                    <p className="text-xl font-bold text-slate-900">${b.totalPrice}</p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {b.status === 'CONFIRMED' && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => handleDownloadIcs(b)}
-                          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold border border-zinc-700 text-zinc-200 hover:border-[#B5F36D] hover:text-[#B5F36D] transition"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                          .ics
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => window.print()}
-                          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-semibold border border-zinc-700 text-zinc-200 hover:border-[#A78BFA] hover:text-[#A78BFA] transition"
-                        >
-                          <Printer className="w-3.5 h-3.5" />
-                          Print
-                        </button>
-                      </>
-                    )}
-                    {b.canCancel && (
-                      <button
-                        type="button"
-                        onClick={() => setCancelTarget(b)}
-                        className="px-4 py-2 rounded-lg text-sm font-semibold border border-rose-500/60 text-rose-400 hover:bg-rose-950/50 transition"
-                      >
-                        Cancel Booking
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </article>
+              </div>
             ))}
           </div>
         )}
-      </main>
-
-      {cancelTarget && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cancel-dialog-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4"
-        >
-          <div className="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6">
-            <div className="flex items-center gap-3 mb-3 text-rose-600">
-              <AlertTriangle className="w-6 h-6 shrink-0" />
-              <h2 id="cancel-dialog-title" className="text-lg font-bold text-slate-900">
-                Cancel Booking?
-              </h2>
-            </div>
-            <p className="text-sm text-slate-600 mb-5">
-              Are you sure you want to cancel your {cancelTarget.tickets} ticket(s) for{' '}
-              <strong>{cancelTarget.event.name}</strong>? This action cannot be undone.
-            </p>
-            <div className="flex gap-3">
-              <button
-                type="button"
-                onClick={() => setCancelTarget(null)}
-                className="flex-1 rounded-lg border border-slate-300 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-              >
-                Keep Booking
-              </button>
-              <button
-                type="button"
-                disabled={cancelling}
-                onClick={handleConfirmCancel}
-                className="flex-1 rounded-lg bg-rose-600 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-60"
-              >
-                {cancelling ? 'Cancelling...' : 'Yes, Cancel'}
-              </button>
-            </div>
-          </div>
         </div>
-      )}
-    </div>
+      </div>
+    </MainLayout>
   );
-}
+};

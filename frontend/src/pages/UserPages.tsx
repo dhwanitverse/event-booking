@@ -1,0 +1,124 @@
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { LogOut, Shield, Ticket, User as UserIcon } from 'lucide-react';
+import { MainLayout } from '../layouts/MainLayout';
+import { useAuth } from '../context/AuthContext';
+import { useWishlist } from '../hooks/useWishlist';
+import { fetchUpcomingEvents } from '../api/events';
+import { EventItem } from '../types';
+import { EventCard } from '../components/EventCard';
+import { EmptyState } from '../components/StateViews';
+import { EventsGridSkeleton } from '../components/LoadingSkeleton';
+import { VenuzaLoader } from '../components/VenuzaLoader';
+
+export const WishlistPage: React.FC = () => {
+  const { wishlistIds, isWishlisted, toggleWishlist } = useWishlist();
+  const navigate = useNavigate();
+  const [events, setEvents] = useState<EventItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchUpcomingEvents(1, 50)
+      .then((res) => setEvents(res.data.filter((ev) => wishlistIds.includes(ev.id))))
+      .catch(() => setEvents([]))
+      .finally(() => setLoading(false));
+  }, [wishlistIds]);
+
+  return (
+    <MainLayout>
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
+        <div>
+          <h1 className="font-display text-3xl font-bold text-[#F5F5F5]">Saved Wishlist</h1>
+          <p className="mt-1 text-sm text-[#9295A1]">Events you&apos;ve bookmarked for later.</p>
+        </div>
+
+        {loading ? (
+          <div className="space-y-6">
+            <VenuzaLoader />
+            <EventsGridSkeleton count={3} />
+          </div>
+        ) : events.length === 0 ? (
+          <EmptyState
+            title="Your wishlist is empty"
+            description="Tap the heart icon on any event card to save it here."
+            actionLabel="Explore Events"
+            onAction={() => navigate('/events')}
+          />
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {events.map((ev) => (
+              <EventCard
+                key={ev.id}
+                event={ev}
+                isWishlisted={isWishlisted(ev.id)}
+                onToggleWishlist={toggleWishlist}
+                onBook={(e) => navigate(`/events/${e.id}`)}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </MainLayout>
+  );
+};
+
+export const ProfilePage: React.FC = () => {
+  const { user, logout, isAdmin } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
+
+  return (
+    <MainLayout>
+      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
+        <h1 className="font-display text-3xl font-bold text-[#F5F5F5]">Profile & Account</h1>
+
+        <div className="rounded-3xl border border-white/10 bg-[#15171D] p-6 sm:p-8 space-y-6">
+          <div className="flex items-center gap-4">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#B5F36D]/15 border border-[#B5F36D]/30 text-[#B5F36D]">
+              <UserIcon className="h-7 w-7" />
+            </div>
+            <div>
+              <h2 className="font-display text-xl font-bold text-[#F5F5F5]">{user?.name}</h2>
+              <p className="text-sm text-[#9295A1]">{user?.email}</p>
+              <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#A78BFA]/15 border border-[#A78BFA]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#A78BFA]">
+                {user?.role}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-white/10">
+            <Link
+              to="/my-bookings"
+              className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#11131A] py-3 text-sm font-medium text-[#F5F5F5] hover:border-[#B5F36D]/40 transition"
+            >
+              <Ticket className="h-4 w-4 text-[#B5F36D]" />
+              My Tickets
+            </Link>
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className="flex items-center justify-center gap-2 rounded-xl border border-[#A78BFA]/30 bg-[#A78BFA]/10 py-3 text-sm font-medium text-[#A78BFA] hover:bg-[#A78BFA]/20 transition"
+              >
+                <Shield className="h-4 w-4" />
+                Admin Dashboard
+              </Link>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm font-medium text-red-300 hover:bg-red-500/20 transition"
+          >
+            <LogOut className="h-4 w-4" />
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </MainLayout>
+  );
+};

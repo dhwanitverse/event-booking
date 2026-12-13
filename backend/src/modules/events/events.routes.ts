@@ -19,12 +19,14 @@ export function createEventsRouter(
 ): Router {
   const router = Router();
 
-  router.use(authenticate);
-
+  // Public event discovery routes
   // Register /search BEFORE /:id so "search" is not treated as an event id
   router.get('/search', validate({ query: searchEventsQuerySchema }), asyncHandler(controller.search));
   router.get('/', validate({ query: listEventsQuerySchema }), asyncHandler(controller.list));
   router.get('/:id', validate({ params: eventIdParamSchema }), asyncHandler(controller.getById));
+
+  // Protected routes below require authentication
+  router.use(authenticate);
 
   router.post(
     '/',

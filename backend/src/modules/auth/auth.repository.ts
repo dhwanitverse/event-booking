@@ -28,4 +28,41 @@ export class AuthRepository implements AuthRepositoryPort {
       },
     });
   }
+
+  async updatePassword(userId: string, passwordHash: string) {
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { passwordHash },
+    });
+  }
+
+  async invalidateUnusedResetTokens(userId: string) {
+    await this.prisma.passwordResetToken.updateMany({
+      where: { userId, usedAt: null },
+      data: { usedAt: new Date() },
+    });
+  }
+
+  async createPasswordResetToken(data: { userId: string; tokenHash: string; expiresAt: Date }) {
+    await this.prisma.passwordResetToken.create({ data });
+  }
+
+  async findResetTokenByHash(tokenHash: string) {
+    return this.prisma.passwordResetToken.findUnique({
+      where: { tokenHash },
+      select: {
+        id: true,
+        userId: true,
+        expiresAt: true,
+        usedAt: true,
+      },
+    });
+  }
+
+  async markResetTokenUsed(id: string) {
+    await this.prisma.passwordResetToken.update({
+      where: { id },
+      data: { usedAt: new Date() },
+    });
+  }
 }
