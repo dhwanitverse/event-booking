@@ -26,7 +26,7 @@ export class AdminController {
   };
 
   bookingById = async (req: Request, res: Response) => {
-    const data = await this.service.getBookingById(req.params.id);
+    const data = await this.service.getBookingById(String(req.params.id));
     res.status(200).json({ data });
   };
 
@@ -36,7 +36,7 @@ export class AdminController {
   };
 
   userById = async (req: Request, res: Response) => {
-    const data = await this.service.getUserById(req.params.id);
+    const data = await this.service.getUserById(String(req.params.id));
     res.status(200).json({ data });
   };
 
