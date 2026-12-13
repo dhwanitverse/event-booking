@@ -1,4 +1,4 @@
- <div align="center">
+<div align="center">
 
 # 🎟️ VENUZA
 
@@ -6,11 +6,11 @@
 
 **Not just tickets. Experiences worth remembering.**
 
-A modern, full-stack event ticket booking platform built with React, TypeScript, Node.js and MongoDB Atlas — featuring concurrency-safe seat reservations, secure authentication, and test-driven development.
+A modern, full-stack event ticket booking platform built with React, TypeScript, Node.js and MongoDB Atlas — featuring concurrency-safe seat reservations, a complete SaaS Admin Dashboard, secure authentication, and test-driven development.
 
 <br/>
 
-[🚀 Live Demo](YOUR_LIVE_DEMO_URL) · [📘 API Docs](docs/API.md) · [🏗️ Architecture](docs/DECISIONS.md) · [🧪 Test Report](docs/TEST_REPORT.md)
+[📘 API Docs](docs/API.md) · [🏗️ Architecture](docs/DECISIONS.md) · [🧪 Test Report](docs/TEST_REPORT.md)
 
 <br/>
 
@@ -19,8 +19,8 @@ A modern, full-stack event ticket booking platform built with React, TypeScript,
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 
-![Tests](https://img.shields.io/badge/Tests-22%20Passing-B6F542?style=for-the-badge)
-![License](https://img.shields.io/badge/Status-Development-8B7CFF?style=for-the-badge)
+![Tests](https://img.shields.io/badge/Tests-29%20Passing-B6F542?style=for-the-badge)
+![License](https://img.shields.io/badge/Status-Active-8B7CFF?style=for-the-badge)
 
 </div>
 
@@ -28,7 +28,7 @@ A modern, full-stack event ticket booking platform built with React, TypeScript,
 
 ## ✦ About VENUZA
 
-VENUZA is an event ticket booking platform designed to make discovering and booking events simple, secure, and reliable.
+VENUZA is an event ticket booking platform designed to make discovering, booking, and managing events simple, secure, and reliable.
 
 Unlike basic booking applications, VENUZA focuses on one important backend challenge:
 
@@ -41,9 +41,9 @@ VENUZA solves this using atomic database updates, Prisma transactions, and autom
 | Challenge | Our solution |
 |---|---|
 | Multiple users booking the same seats | Atomic seat reservation |
-| Booking failures during transactions | Automatic conflict retry |
+| Booking failures during transactions | Automatic conflict retry (`P2034` backoff) |
 | Duplicate cancellation requests | Idempotent cancellation |
-| Unauthorized admin access | Role-based authorization |
+| Unauthorized admin access | Server-side `requireAdmin` RBAC |
 | Invalid API requests | Zod validation |
 
 ---
@@ -60,22 +60,22 @@ VENUZA solves this using atomic database updates, Prisma transactions, and autom
 - Download printable e-tickets.
 - Export events to calendar using `.ics`.
 
-### ⚡ For Administrators
+### ⚡ For Administrators (SaaS Admin Portal)
 
-- Create and publish events.
-- Update event details and seat availability.
-- Delete events.
-- Manage event information.
-- Protected administrative routes.
-- Role-based access control.
+- **Overview Dashboard (`/admin`)**: Real-time KPIs (Total Events, Bookings, Users, Revenue), booking & category charts, upcoming events, and recent activity.
+- **Event Management (`/admin/events`)**: Search, filter by category/status, sort, paginate, add seats atomically, and delete events (respecting booking restrictions).
+- **Create & Edit Events (`/admin/events/create`, `/admin/events/:id/edit`)**: Zod-validated forms and atomic seat capacity management.
+- **Booking Management (`/admin/bookings`)**: Search by booking ID or customer, filter by status, sort, paginate, and inspect booking details.
+- **User Management (`/admin/users`)**: Search users, filter by role, paginate, and view privacy-safe account details.
+- **Analytics (`/admin/analytics`)**: Date-range filters (`7d`, `30d`, `90d`, `all`), revenue trends, category performance, popular events, and cancellation trends.
+- **Settings (`/admin/settings`)**: Admin profile details and secure password change.
 
 ### 🔐 Security & Reliability
 
 - JWT-based authentication.
-- bcrypt password hashing.
+- `bcrypt` password hashing.
 - Zod request validation.
-- Helmet security headers.
-- CORS configuration.
+- Helmet security headers & CORS configuration.
 - Express rate limiting.
 - Transaction-safe booking operations.
 
@@ -144,11 +144,11 @@ flowchart LR
 
 | Test Suite | Framework | Tests | Result |
 |---|---|---:|---|
-| Backend | Vitest + Supertest | 16/16 | ✅ PASS |
+| Backend | Vitest + Supertest | 23/23 | ✅ PASS |
 | Frontend | Vitest + React Testing Library | 6/6 | ✅ PASS |
-| **Total** | | **22/22** | **100%** |
+| **Total** | | **29/29** | **100%** |
 
-> Test results represent the latest documented run. Run the suites again to verify the current code.
+> Test results represent the latest verified run. Run the suites again to verify the current code.
 
 ---
 
@@ -177,7 +177,7 @@ flowchart TB
 | Layer | Responsibility |
 |---|---|
 | Controllers | HTTP requests, responses, and validation |
-| Services | Booking rules, cancellations, and authorization |
+| Services | Booking rules, cancellations, analytics, and authorization |
 | Repositories | Database communication |
 | Prisma | Database access and transactions |
 | MongoDB | Persistent application data |
@@ -207,15 +207,15 @@ flowchart TB
 
 | Security Area | Implementation |
 |---|---|
-| Password Protection | bcrypt hashing, cost factor 12 |
+| Password Protection | `bcrypt` hashing, cost factor 12 |
 | Authentication | JWT with one-hour expiry |
-| Authorization | Role-based access control |
+| Authorization | Role-based access control (`USER` / `ADMIN`) |
 | Input Validation | Zod |
 | HTTP Security | Helmet |
 | Cross-Origin Requests | CORS |
 | Abuse Prevention | Express rate limiting |
 
-**Known limitation:** The current SPA stores JWT tokens in localStorage. This introduces XSS exposure risks. A production deployment should consider secure httpOnly cookies with appropriate CSRF protection.
+**Known limitation:** The current SPA stores JWT tokens in `localStorage`. This introduces XSS exposure risks. A production deployment should consider secure `httpOnly` cookies with appropriate CSRF protection.
 
 ---
 
@@ -231,7 +231,7 @@ flowchart TB
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/dhwanitverse/event-booking.git
 cd event-booking
 ```
 
@@ -260,6 +260,8 @@ npm run dev
 ```
 
 Backend: `http://localhost:4000`
+
+Default seeded admin credentials: `admin@example.com` / `ChangeMe123`
 
 ### 3. Setup the frontend
 
@@ -312,6 +314,7 @@ AI helped with implementation, while architecture decisions, feature requirement
 |---|---|
 | Project scaffolding | Architecture decisions |
 | Service and repository implementation | Business logic verification |
+| Admin Dashboard & RBAC implementation | Security & UX review |
 | Test implementation | Testing real booking scenarios |
 | Database migration | Data correctness |
 | React components | UI and functionality review |
@@ -325,7 +328,7 @@ The project also involved investigating MongoDB transaction conflicts and numeri
 - Full-stack development using TypeScript.
 - REST API design and layered architecture.
 - Database transactions and concurrency handling.
-- Secure authentication and authorization.
+- Secure authentication and role-based authorization.
 - Test-driven development.
 - Real-world problem solving.
 - Technical documentation and engineering decisions.
