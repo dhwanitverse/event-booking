@@ -15,7 +15,14 @@ import { CheckoutPage } from './pages/CheckoutPage';
 import { BookingConfirmationPage } from './pages/BookingConfirmationPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
 import { WishlistPage, ProfilePage } from './pages/UserPages';
-import { AdminPage } from './pages/AdminPage';
+import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
+import { AdminEventsPage } from './pages/admin/AdminEventsPage';
+import { AdminCreateEventPage } from './pages/admin/AdminCreateEventPage';
+import { AdminEditEventPage } from './pages/admin/AdminEditEventPage';
+import { AdminBookingsPage } from './pages/admin/AdminBookingsPage';
+import { AdminUsersPage } from './pages/admin/AdminUsersPage';
+import { AdminAnalyticsPage } from './pages/admin/AdminAnalyticsPage';
+import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
 import { QrCheckinPage } from './pages/QrCheckinPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage, HelpPage, PrivacyPage, TermsPage, RefundPolicyPage, MaintenancePage } from './pages/StaticPages';
@@ -72,7 +79,14 @@ export function App() {
 
             {/* Admin Routes */}
             <Route element={<AdminRoute />}>
-              <Route path="/admin" element={<AdminPage />} />
+              <Route path="/admin" element={<AdminOverviewPage />} />
+              <Route path="/admin/events" element={<AdminEventsPage />} />
+              <Route path="/admin/events/create" element={<AdminCreateEventPage />} />
+              <Route path="/admin/events/:id/edit" element={<AdminEditEventPage />} />
+              <Route path="/admin/bookings" element={<AdminBookingsPage />} />
+              <Route path="/admin/users" element={<AdminUsersPage />} />
+              <Route path="/admin/analytics" element={<AdminAnalyticsPage />} />
+              <Route path="/admin/settings" element={<AdminSettingsPage />} />
               <Route path="/admin/check-in" element={<QrCheckinPage />} />
             </Route>
 

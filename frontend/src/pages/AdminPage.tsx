@@ -54,7 +54,6 @@ const CATEGORIES: Array<EventCategory | 'ALL'> = [
   'CONFERENCE',
   'SPORTS',
   'THEATRE',
-  'OTHER',
 ];
 
 export function AdminPage() {

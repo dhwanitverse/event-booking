@@ -19,6 +19,10 @@ import { BookingsRepository } from './modules/bookings/bookings.repository';
 import { BookingsService } from './modules/bookings/bookings.service';
 import { BookingsController } from './modules/bookings/bookings.controller';
 import { createBookingsRouter } from './modules/bookings/bookings.routes';
+import { AdminRepository } from './modules/admin/admin.repository';
+import { AdminService } from './modules/admin/admin.service';
+import { AdminController } from './modules/admin/admin.controller';
+import { createAdminRouter } from './modules/admin/admin.routes';
 import { bookTicketsBodySchema } from './modules/bookings/bookings.schemas';
 import { eventIdParamSchema } from './modules/events/events.schemas';
 
@@ -101,6 +105,11 @@ export function createApp(config: AppConfig) {
 
   app.use('/api/events', createEventsRouter(eventsController, authenticate, bookHandler as any));
   app.use('/api/bookings', createBookingsRouter(bookingsController, authenticate));
+
+  const adminRepo = new AdminRepository(config.prisma);
+  const adminService = new AdminService(adminRepo, config.bcryptCost);
+  const adminController = new AdminController(adminService);
+  app.use('/api/admin', createAdminRouter(adminController, authenticate));
 
   app.use(notFound);
   app.use(errorHandler);
