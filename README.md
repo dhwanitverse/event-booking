@@ -1,190 +1,225 @@
-# 🎟️ VENUZA
-### Discover. Experience. Remember.
+<div align="center">
 
-<p align="center">
-  <strong>A Full-Stack Event Ticket Booking Platform</strong>
-  <br />
-  Discover events, book tickets, manage reservations, and enjoy a seamless event-booking experience.
-</p>
+<!-- Replace with a 1280x640 banner of your hero ticket: docs/assets/banner.png -->
+<img src="docs/assets/banner.png" alt="Venuza: discover, experience, remember" width="100%" />
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
-  <img src="https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
-</p>
+<br />
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Express-4.x-black?style=flat-square&logo=express" />
-  <img src="https://img.shields.io/badge/Prisma-5.22-2D3748?style=flat-square&logo=prisma" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-3.x-06B6D4?style=flat-square&logo=tailwindcss" />
-  <img src="https://img.shields.io/badge/Vitest-2.x-6E9F18?style=flat-square&logo=vitest" />
-</p>
+# 🎟️ Venuza
 
----
+**Event booking that cannot sell the same seat twice.**
 
-## 📌 About Venuza
+A full-stack ticketing platform built test-first, with atomic MongoDB transactions and concurrency-safe booking.
 
-Venuza is a full-stack event ticket booking platform designed to make discovering and booking events simple.
+<br />
 
-The platform provides event discovery, advanced search, secure authentication, ticket reservations, booking management, and administrative controls.
+[**Live demo**](YOUR_LIVE_URL) &nbsp;·&nbsp; [**API docs**](docs/API.md) &nbsp;·&nbsp; [**Design decisions**](docs/DECISIONS.md) &nbsp;·&nbsp; [**Test report**](docs/TEST_REPORT.md)
 
-Beyond the user interface, Venuza focuses on backend reliability through **Test-Driven Development (TDD), atomic MongoDB transactions, and concurrency-safe booking operations.**
+<br />
 
----
+![Node.js](https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+
+![Express](https://img.shields.io/badge/Express-4.x-000000?style=flat-square&logo=express)
+![Prisma](https://img.shields.io/badge/Prisma-5.22-2D3748?style=flat-square&logo=prisma)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-3.x-06B6D4?style=flat-square&logo=tailwindcss)
+![Vitest](https://img.shields.io/badge/Vitest-2.x-6E9F18?style=flat-square&logo=vitest)
+![Tests](https://img.shields.io/badge/tests-22%20passing-brightgreen?style=flat-square)
+
+</div>
+
+<br />
+
+```text
+╭──────────────────────────────────────────────┬──────────────╮
+│  ☆  V E N U Z A   P R E S E N T S  ☆         ┆  VNZ-2027-01 │
+│                                              ┆  ▌▌▐▌▌▐▐▌▌▐  │
+│  Discover. Experience. Remember.             ┆              │
+│                                              ┆  Seats  ▓▓▓░ │
+│  [ Browse ]  [ Book ]  [ Cancel ]  [ .ics ]  ┆  Admit  1    │
+╰──────────────────────────────────────────────┴──────────────╯
+```
+
+## ⚡ At a glance
+
+| | |
+|---|---|
+| **The problem** | When many people book the last seats at the same moment, naive apps oversell. |
+| **The approach** | Conditional atomic updates inside Prisma transactions, with automatic retry on MongoDB write conflicts. |
+| **The proof** | Concurrency tests written first (RED), then the implementation (GREEN). |
+| **The result** | 22 automated tests passing across backend and frontend. |
+
+<br />
+
+## 📸 Screenshots
+
+<!-- Add real screenshots to docs/assets/ and keep the same file names. -->
+
+| Discover | Book |
+|:---:|:---:|
+| <img src="docs/assets/events.png" alt="Event discovery page" /> | <img src="docs/assets/booking.png" alt="Booking flow" /> |
+
+| My tickets | Admin dashboard |
+|:---:|:---:|
+| <img src="docs/assets/tickets.png" alt="Ticket wallet" /> | <img src="docs/assets/admin.png" alt="Admin dashboard" /> |
+
+<br />
 
 ## ✨ Features
 
-| Feature | Description |
-|---|---|
-| 🔐 Authentication | User registration, login, JWT authentication, bcrypt password hashing and role-based access control. |
-| 🔎 Event Discovery | Browse upcoming events with pagination, search, filters and sorting. |
-| 🎯 Advanced Search | Search by event name, venue, category, date range and price range. |
-| ⚡ Atomic Booking | Transaction-based booking operations designed to prevent overbooking. |
-| 🔄 Booking Cancellation | Safe cancellation with atomic seat restoration and concurrency handling. |
-| 🎫 E-Tickets | View booking history, printable tickets and booking confirmation details. |
-| 📅 Calendar Export | Export event details to your calendar using `.ics` files. |
-| 🛠️ Admin Dashboard | Create, update and delete events, and manage available seats. |
+<table>
+<tr>
+<td width="50%" valign="top">
 
----
+### 🔎 For attendees
+- **Discover** upcoming events with pagination and sorting
+- **Search** by name, venue, category, date range and price range
+- **Book** tickets with atomic seat reservation
+- **Cancel** safely, with seats restored exactly once
+- **Download** printable e-tickets and `.ics` calendar files
 
-## 🧠 Engineering Highlights
+</td>
+<td width="50%" valign="top">
 
-Venuza is not just a CRUD-based booking application. It includes backend engineering practices designed to handle real booking scenarios.
+### 🛠️ For organizers
+- **Create, update and delete** events
+- **Manage** available seats
+- **Role-based access** keeps admin tools away from regular users
+- **Secure sessions** with JWT and bcrypt-hashed passwords
 
-### 1. Atomic Booking System
-- Uses Prisma `$transaction` for booking operations.
-- Uses conditional atomic database updates.
-- Prevents booking more seats than are available.
-- Handles concurrent write conflicts using `P2034` retry logic.
-- Prevents double seat restoration during cancellation.
+</td>
+</tr>
+</table>
 
-### 2. Test-Driven Development
-- Follows the RED → GREEN development cycle.
-- Writes failing tests before implementing functionality.
-- Uses Vitest for unit and integration testing.
-- Uses Supertest for backend API testing.
-- Uses React Testing Library for frontend components.
+<br />
 
-### 3. Security
-- Password hashing using bcrypt with cost factor 12.
-- JWT-based authentication with a 1-hour expiry.
-- Role-based authorization for users and administrators.
-- Zod request validation.
-- Helmet security headers.
-- Express rate limiting.
+## 🧠 How it prevents overbooking
 
----
+The hard part of ticketing is not showing events. It is making sure two people can never take the same last seat.
 
-## 🛠️ Technology Stack
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as User A
+    participant B as User B
+    participant S as Booking service
+    participant DB as MongoDB
 
-### Backend
-
-| Technology | Purpose |
-|---|---|
-| Node.js 20 | JavaScript runtime |
-| Express 4 | REST API framework |
-| TypeScript | Type-safe development |
-| Prisma ORM 5.22 | Database access |
-| MongoDB Atlas | Database |
-| Zod | Request validation |
-| Helmet | HTTP security headers |
-| CORS | Cross-origin configuration |
-| Express Rate Limit | API rate limiting |
-| Morgan | HTTP request logging |
-| Vitest | Backend testing |
-| Supertest | API testing |
-
-### Frontend
-
-| Technology | Purpose |
-|---|---|
-| React 18 | User interface |
-| TypeScript | Type safety |
-| Vite | Development and build tool |
-| Tailwind CSS | UI styling |
-| React Router v6 | Client-side routing |
-| Axios | API communication |
-| React Hook Form | Form management |
-| Zod | Form validation |
-| Vitest | Frontend testing |
-| React Testing Library | Component testing |
-
----
-
-## 🏗️ Application Architecture
-
-```text
-                 VENUZA
-                   |
-          +--------+--------+
-          |                 |
-       FRONTEND           BACKEND
-          |                 |
-     React + Vite       Node.js + Express
-          |                 |
-     React Router      Controllers
-          |                 |
-     Axios API         Services
-          |                 |
-          |              Repositories
-          |                 |
-          |              Prisma ORM
-          |                 |
-          +-----------------+
-                    |
-               MongoDB Atlas
+    A->>S: Book 2 seats (2 left)
+    B->>S: Book 2 seats (2 left)
+    S->>DB: Transaction: decrement seats WHERE seats ≥ 2
+    DB-->>S: Success for A
+    S->>DB: Transaction: decrement seats WHERE seats ≥ 2
+    DB-->>S: No match (0 left)
+    S-->>B: 409 Not enough seats
+    S-->>A: 201 Booking confirmed
 ```
 
-The backend follows a layered architecture to separate API handling, business logic and database operations.
+| Technique | Why it matters |
+|---|---|
+| **Prisma `$transaction`** | The seat change and the booking record succeed or fail together. |
+| **Conditional atomic update** | The database itself refuses to go below zero, so no check-then-write gap. |
+| **`P2034` retry logic** | Write conflicts under heavy concurrency are retried instead of surfacing as random failures. |
+| **Idempotent cancellation** | Cancelling twice cannot restore seats twice. |
 
----
+<br />
 
-## 🚀 Getting Started
+## 🧪 Built test-first
 
-Follow these instructions to run Venuza locally.
+Each feature started as a failing test, then became the smallest implementation that made it pass.
 
-### Prerequisites
+```text
+RED    →  write a failing test (including concurrent booking scenarios)
+GREEN  →  implement the service / repository / controller
+REFACTOR → clean up with the tests as a safety net
+```
 
-Make sure you have:
+| Suite | Tooling | Files | Tests | Status |
+|---|---|:---:|:---:|:---:|
+| Backend | Vitest + Supertest | 5 | 16 / 16 | ✅ |
+| Frontend | Vitest + React Testing Library | 2 | 6 / 6 | ✅ |
 
-- Node.js 20 or later
-- npm
-- MongoDB Atlas account
-- Git
+<sub>Results reflect the latest documented run. Re-run the suites to verify the current code.</sub>
 
-### 1. Clone the Repository
+<br />
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    subgraph Client["Frontend · React 18 + Vite"]
+        UI[Pages & components] --> RR[React Router]
+        UI --> AX[Axios client]
+    end
+
+    subgraph Server["Backend · Node 20 + Express"]
+        CT[Controllers] --> SV[Services<br/>business rules]
+        SV --> RP[Repositories]
+        RP --> PR[Prisma ORM]
+    end
+
+    AX -->|REST + JWT| CT
+    PR --> DB[(MongoDB Atlas)]
+```
+
+The backend is layered so each part has one job:
+
+| Layer | Responsibility |
+|---|---|
+| **Controllers** | HTTP in and out, request validation with Zod |
+| **Services** | Business rules: booking, cancellation, authorization |
+| **Repositories** | The only place that talks to the database |
+
+<br />
+
+## 🔒 Security
+
+| Area | Implementation |
+|---|---|
+| Passwords | bcrypt, cost factor 12. `passwordHash` is never returned by the API. |
+| Sessions | JWT with 1-hour expiry, sent as a Bearer token |
+| Authorization | Role-based access for users and administrators |
+| Input | Zod validation on every incoming request |
+| Transport | Helmet security headers and CORS configuration |
+| Abuse | Express rate limiting |
+
+> **Known trade-off:** the JWT is kept in `localStorage` in this SPA. That is simple, but it is exposed to XSS. For production, move it to an `httpOnly` cookie with CSRF protection.
+
+<br />
+
+## 🛠️ Tech stack
+
+| | Backend | Frontend |
+|---|---|---|
+| **Language** | TypeScript | TypeScript |
+| **Framework** | Node.js 20, Express 4 | React 18, Vite |
+| **Data / state** | Prisma 5.22, MongoDB Atlas | Axios, React Hook Form |
+| **Validation** | Zod | Zod |
+| **Styling** | none | Tailwind CSS, React Router v6 |
+| **Security** | Helmet, CORS, rate limit | none |
+| **Testing** | Vitest, Supertest | Vitest, React Testing Library |
+| **Logging** | Morgan | none |
+
+<br />
+
+## 🚀 Quick start
+
+**You need:** Node.js 20+, npm, Git and a MongoDB Atlas connection string.
 
 ```bash
+# 1. Clone
 git clone YOUR_GITHUB_REPOSITORY_URL
 cd event-booking
 ```
 
-Replace the repository URL with your actual GitHub repository URL.
-
-### 2. Backend Setup
+<details open>
+<summary><b>Backend</b> → http://localhost:4000</summary>
 
 ```bash
 cd backend
-```
-
-Create your environment file:
-
-```bash
-cp .env.example .env
-```
-
-Configure your environment variables:
-
-```env
-DATABASE_URL=your_mongodb_connection_string
-JWT_SECRET=your_secure_jwt_secret
-PORT=4000
-```
-
-Install dependencies and start the backend:
-
-```bash
+cp .env.example .env        # then fill in the values below
 npm install
 npx prisma generate
 npx prisma db push
@@ -192,149 +227,100 @@ npm run prisma:seed
 npm run dev
 ```
 
-Backend URL:
+```env
+DATABASE_URL=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
+PORT=4000
+```
 
-`http://localhost:4000`
+</details>
 
-### 3. Frontend Setup
-
-Open another terminal:
+<details open>
+<summary><b>Frontend</b> → http://localhost:5173</summary>
 
 ```bash
 cd frontend
-```
-
-Create your environment file:
-
-```bash
 cp .env.example .env
-```
-
-Install dependencies:
-
-```bash
 npm install
 npm run dev
 ```
 
-Frontend URL:
+</details>
 
-`http://localhost:5173`
-
----
-
-## 🧪 Testing
-
-Venuza uses automated tests to verify application functionality and booking reliability.
-
-### Run Backend Tests
-
-Unit tests:
+<details>
+<summary><b>Run the tests</b></summary>
 
 ```bash
-cd backend
-npx vitest run tests/unit
+# Backend unit tests
+cd backend && npx vitest run tests/unit
+
+# Full backend suite
+cd backend && npm test
+
+# Frontend
+cd frontend && npm test
 ```
 
-Complete backend test suite:
+</details>
 
-```bash
-cd backend
-npm test
-```
+<!-- Add demo accounts here so reviewers never get stuck:
+| Role | Email | Password |
+|---|---|---|
+| User  | user@example.com  | ********** |
+| Admin | admin@example.com | ********** |
+-->
 
-### Run Frontend Tests
+<br />
 
-```bash
-cd frontend
-npm test
-```
+## 📚 Documentation
 
-### Latest Verified Test Results
-
-| Test Suite | Test Files | Tests Passed | Status |
-|---|:---:|:---:|:---:|
-| Backend | 5 | 16/16 | ✅ Passed |
-| Frontend | 2 | 6/6 | ✅ Passed |
-
-<sub>Results shown above reflect the latest test run documented for this project. Re-run the suites to verify the current codebase.</sub>
-
----
-
-## 📚 Project Documentation
-
-Detailed technical documentation is available in the `docs` directory.
-
-| Document | Description |
+| Document | What's inside |
 |---|---|
-| [API Documentation](docs/API.md) | API endpoints, requests and responses |
-| [Architecture & Design Decisions](docs/DECISIONS.md) | Architecture and engineering decisions |
-| [Requirements Traceability](docs/REQUIREMENTS_TRACEABILITY.md) | Requirements and implementation mapping |
-| [Test Report](docs/TEST_REPORT.md) | Test coverage and results |
+| [API documentation](docs/API.md) | Endpoints, requests and responses |
+| [Architecture & decisions](docs/DECISIONS.md) | Why things are built this way |
+| [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md) | Each requirement mapped to its implementation |
+| [Test report](docs/TEST_REPORT.md) | Coverage and results |
 
----
+<br />
 
-## 🔒 Security Considerations
+## 🤖 AI-assisted development
 
-- Passwords are hashed using bcrypt with cost factor 12.
-- `passwordHash` is never returned in API responses.
-- JWT authentication uses a 1-hour expiry.
-- Protected event and booking APIs require valid Bearer tokens.
-- Zod validates incoming request data.
-- Helmet provides additional HTTP security headers.
-- Express Rate Limit helps protect APIs against excessive requests.
+Built with **Google Antigravity** as a development assistant, with every change reviewed and tested by hand.
 
-**Current implementation note:** JWTs are stored in browser `localStorage` for this SPA implementation. This has XSS-related security trade-offs and should be reviewed before production deployment.
+| AI helped with | I verified and owned |
+|---|---|
+| Monorepo scaffolding and service/repository layers | Architecture and layering decisions |
+| Writing failing tests first (RED) | That the tests describe real booking scenarios |
+| Implementing services and controllers (GREEN) | Concurrency behavior under parallel requests |
+| Moving Prisma from PostgreSQL to MongoDB Atlas | Schema and data correctness after the migration |
+| React and Tailwind components | UI, accessibility and responsiveness |
 
----
+**What manual testing caught:** MongoDB write conflicts during concurrent bookings, which led to the `P2034` retry logic, and numeric `Float` issues in the seed data.
 
-## 🤖 AI-Assisted Development
-
-**AI Tool:** Google Antigravity
-
-AI was used as a development assistant during the implementation of Venuza.
-
-### How AI Was Used
-
-- Scaffolding the monorepo structure and SOLID service/repository layers.
-- Writing failing unit and concurrency tests first (RED phase).
-- Implementing services, repositories and controllers (GREEN phase).
-- Migrating Prisma from PostgreSQL to MongoDB Atlas.
-- Implementing `P2034` write-conflict retry handling.
-- Developing React and Tailwind CSS frontend components.
-- Supporting UI improvements and development iterations.
-
-### Development Reflection
-
-AI accelerated repetitive development tasks, boilerplate generation and test scaffolding. Manual verification and test execution helped identify edge cases, including MongoDB write conflicts during concurrent bookings and numeric `Float` seeding issues.
-
-AI-assisted commits include the following co-author attribution:
+AI-assisted commits carry this attribution:
 
 ```text
 Co-authored-by: Google Antigravity <AI@users.noreply.github.com>
 ```
 
----
+<br />
 
-## 🎯 Project Goals
+## 🎯 What this project demonstrates
 
-Venuza demonstrates practical implementation of:
+- Full-stack TypeScript development, from database to UI
+- REST API design with layered architecture
+- Transactions and concurrency-safe business logic
+- Authentication, authorization and input validation
+- Test-driven development with unit and integration tests
+- Honest documentation of trade-offs and limits
 
-- Full-stack web development.
-- REST API design.
-- Database modelling and transactions.
-- Authentication and authorization.
-- Test-Driven Development.
-- Concurrency-safe booking logic.
-- Component-based frontend development.
-- Secure application development.
+<br />
 
----
+<div align="center">
 
-<p align="center">
-  <strong>🎟️ VENUZA</strong>
-  <br />
-  Discover. Experience. Remember.
-  <br /><br />
-  Built with ❤️ and a focus on software craftsmanship.
-</p>
+### 🎟️ Venuza
+*Discover. Experience. Remember.*
+
+Built with care and a focus on software craftsmanship.
+
+</div>
