@@ -2,7 +2,7 @@ import { BookingStatus, Prisma, PrismaClient } from '@prisma/client';
 import { BookingsRepositoryPort } from './bookings.service';
 import { ConflictError, ForbiddenError, NotFoundError } from '../../utils/AppError';
 
-async function withWriteConflictRetry<T>(fn: () => Promise<T>, maxRetries = 6): Promise<T> {
+async function withWriteConflictRetry<T>(fn: () => Promise<T>, maxRetries = 15): Promise<T> {
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
       return await fn();
@@ -12,7 +12,8 @@ async function withWriteConflictRetry<T>(fn: () => Promise<T>, maxRetries = 6): 
       if (!isWriteConflict || attempt === maxRetries) {
         throw err;
       }
-      await new Promise((r) => setTimeout(r, 20 + Math.random() * 40));
+      const backoffMs = Math.min(500, 30 * Math.pow(1.4, attempt)) + Math.random() * 50;
+      await new Promise((r) => setTimeout(r, backoffMs));
     }
   }
   throw new Error('Unreachable');
