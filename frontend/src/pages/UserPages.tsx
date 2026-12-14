@@ -181,19 +181,6 @@ export const ProfilePage: React.FC = () => {
                   )}
                 </div>
               </div>
-
-              <div className="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
-                <span className="text-[#9295A1]">Role</span>
-                <span className="rounded-full bg-[#A78BFA]/15 border border-[#A78BFA]/30 px-2.5 py-0.5 font-semibold text-[#A78BFA]">
-                  {user?.role}
-                </span>
-              </div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[#9295A1]">Status</span>
-                <span className="rounded-full bg-[#B5F36D]/15 border border-[#B5F36D]/30 px-2.5 py-0.5 font-semibold text-[#B5F36D]">
-                  Active
-                </span>
-              </div>
             </div>
 
             <div className="rounded-3xl border border-[#748BFF]/30 bg-gradient-to-br from-[#171A28] via-[#15171D] to-[#172016] p-6 space-y-4">
