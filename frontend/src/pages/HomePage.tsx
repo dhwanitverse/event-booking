@@ -262,6 +262,33 @@ export const HomePage: React.FC = () => {
         <VenuzaOrbitCarousel />
       </section>
 
+      {/* Venuza Pro & Pro Plus Promo Ad */}
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-3xl border border-[#B5F36D]/30 bg-gradient-to-r from-[#141827] via-[#15171D] to-[#172016] p-6 sm:p-10">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#B5F36D]/15 border border-[#B5F36D]/30 px-3 py-1 text-[11px] font-bold tracking-wider text-[#B5F36D]">
+                VENUZA PRO &amp; PRO PLUS
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F5F5]">
+                Unlock 0% Booking Fees, Early Drops &amp; VIP Lounge Access
+              </h2>
+              <p className="text-sm text-[#A0A4B0]">
+                Go beyond standard tickets. Get 24-hour early access to sold-out shows, free ticket transfers, and fast-track venue entry starting at ₹299/month.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                to="/membership"
+                className="rounded-xl bg-[#B5F36D] px-6 py-3 text-sm font-bold text-[#08090D] hover:bg-[#c5f788] transition"
+              >
+                Explore Pro &amp; Pro Plus →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Quick FAQ */}
       <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-white/10 bg-[#15171D] p-6 sm:p-8 space-y-6">
