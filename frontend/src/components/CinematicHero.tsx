@@ -217,13 +217,21 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({ totalEvents }) => 
               />
             </div>
 
-            <div className="lg:col-span-2 min-w-0">
+            <div className="lg:col-span-2 min-w-0 relative">
+              <Calendar className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#9295A1]" />
               <input
-                type="date"
+                type={date ? 'date' : 'text'}
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
+                onFocus={(e) => {
+                  e.target.type = 'date';
+                }}
+                onBlur={(e) => {
+                  if (!e.target.value) e.target.type = 'text';
+                }}
+                placeholder="Date"
                 aria-label="Date"
-                className="w-full min-w-0 appearance-none rounded-xl border border-white/10 bg-[#15171D] px-3 py-2.5 text-sm text-[#F5F5F5] [color-scheme:dark] focus:border-[#B5F36D] focus:outline-none"
+                className="w-full min-w-0 appearance-none rounded-xl border border-white/10 bg-[#15171D] pl-10 pr-3 py-2.5 text-sm text-[#F5F5F5] placeholder-[#9295A1] [color-scheme:dark] focus:border-[#B5F36D] focus:outline-none"
               />
             </div>
 
