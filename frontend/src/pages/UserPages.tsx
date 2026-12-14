@@ -105,203 +105,218 @@ export const ProfilePage: React.FC = () => {
 
   return (
     <MainLayout>
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
-        <h1 className="font-display text-3xl font-bold text-[#F5F5F5]">Profile & Account</h1>
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="font-display text-3xl font-bold text-[#F5F5F5]">Profile &amp; Account</h1>
+            <p className="text-sm text-[#9295A1]">Manage your personal details, preferences, and membership</p>
+          </div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm font-medium text-red-300 hover:bg-red-500/20 transition"
+          >
+            <LogOut className="h-4 w-4" />
+            Sign Out
+          </button>
+        </div>
 
-        <div className="rounded-3xl border border-white/10 bg-[#15171D] p-6 sm:p-8 space-y-6">
-          <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#B5F36D]/15 border border-[#B5F36D]/30 text-[#B5F36D]">
-              <UserIcon className="h-7 w-7" />
-            </div>
-            <div className="flex-1 min-w-0">
-              {editing ? (
-                <form onSubmit={handleSaveName} className="flex flex-wrap items-center gap-2">
-                  <input
-                    type="text"
-                    value={nameInput}
-                    onChange={(e) => setNameInput(e.target.value)}
-                    placeholder="Full Name"
-                    className="rounded-xl border border-white/15 bg-[#11131A] px-3 py-1.5 text-sm text-[#F5F5F5] focus:border-[#B5F36D] focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    className="rounded-xl bg-[#B5F36D] px-3 py-1.5 text-xs font-bold text-[#08090D] hover:bg-[#c5f788] transition"
-                  >
-                    Save
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setNameInput(displayName || user?.name || '');
-                      setEditing(false);
-                    }}
-                    className="rounded-xl border border-white/15 px-3 py-1.5 text-xs text-[#9295A1] hover:text-[#F5F5F5] transition"
-                  >
-                    Cancel
-                  </button>
-                </form>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <h2 className="font-display text-xl font-bold text-[#F5F5F5]">
-                    {displayName || user?.name}
-                  </h2>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setNameInput(displayName || user?.name || '');
-                      setEditing(true);
-                    }}
-                    className="rounded-lg border border-white/15 bg-[#11131A] px-2.5 py-0.5 text-[11px] font-medium text-[#9295A1] hover:text-[#F5F5F5] hover:border-white/30 transition"
-                  >
-                    Edit
-                  </button>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Left Column: Identity & Membership */}
+          <div className="space-y-6">
+            <div className="rounded-3xl border border-white/10 bg-[#15171D] p-6 space-y-5">
+              <div className="flex items-center gap-4">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#B5F36D]/15 border border-[#B5F36D]/30 text-[#B5F36D]">
+                  <UserIcon className="h-7 w-7" />
                 </div>
-              )}
-              <p className="text-sm text-[#9295A1]">{user?.email}</p>
-              <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#A78BFA]/15 border border-[#A78BFA]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#A78BFA]">
-                {user?.role}
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/10">
-            <div className="rounded-xl border border-white/10 bg-[#11131A] p-3.5">
-              <div className="text-[11px] uppercase tracking-wider text-[#9295A1]">Full Name</div>
-              <div className="mt-1 text-sm font-semibold text-[#F5F5F5] truncate">{user?.name}</div>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-[#11131A] p-3.5">
-              <div className="text-[11px] uppercase tracking-wider text-[#9295A1]">Email</div>
-              <div className="mt-1 text-sm font-semibold text-[#F5F5F5] truncate">{user?.email}</div>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-[#11131A] p-3.5">
-              <div className="text-[11px] uppercase tracking-wider text-[#9295A1]">Account Status</div>
-              <div className="mt-1 text-sm font-semibold text-[#B5F36D]">Active</div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <Link
-              to="/my-bookings"
-              className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#11131A] py-3 text-sm font-medium text-[#F5F5F5] hover:border-[#B5F36D]/40 transition"
-            >
-              <Ticket className="h-4 w-4 text-[#B5F36D]" />
-              My Tickets
-            </Link>
-            <Link
-              to="/events"
-              className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#11131A] py-3 text-sm font-medium text-[#F5F5F5] hover:border-[#B5F36D]/40 transition"
-            >
-              Explore Events
-            </Link>
-            <Link
-              to="/forgot-password"
-              className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#11131A] py-3 text-sm font-medium text-[#F5F5F5] hover:border-[#748BFF]/40 transition"
-            >
-              Change / Reset Password
-            </Link>
-            {isAdmin && (
-              <Link
-                to="/admin"
-                className="flex items-center justify-center gap-2 rounded-xl border border-[#A78BFA]/30 bg-[#A78BFA]/10 py-3 text-sm font-medium text-[#A78BFA] hover:bg-[#A78BFA]/20 transition"
-              >
-                <Shield className="h-4 w-4" />
-                Admin Dashboard
-              </Link>
-            )}
-          </div>
-
-          <div className="pt-4 border-t border-white/10 space-y-3">
-            <h3 className="text-sm font-semibold text-[#F5F5F5]">Preferences & Settings</h3>
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#11131A] px-4 py-3">
-              <div>
-                <div className="text-sm font-medium text-[#F5F5F5]">Email Notifications</div>
-                <div className="text-xs text-[#9295A1]">Receive booking confirmations and login alerts</div>
-              </div>
-              <button
-                type="button"
-                onClick={toggleEmailAlerts}
-                className={`h-6 w-11 rounded-full transition p-0.5 ${
-                  emailAlerts ? 'bg-[#B5F36D]' : 'bg-white/15'
-                }`}
-                aria-label="Toggle Email Notifications"
-              >
-                <span
-                  className={`block h-5 w-5 rounded-full bg-[#08090D] transition-transform ${
-                    emailAlerts ? 'translate-x-5' : 'translate-x-0'
-                  }`}
-                />
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#11131A] px-4 py-3">
-              <div>
-                <div className="text-sm font-medium text-[#F5F5F5]">Event Reminders</div>
-                <div className="text-xs text-[#9295A1]">Get reminded before your upcoming events</div>
-              </div>
-              <button
-                type="button"
-                onClick={toggleEventReminders}
-                className={`h-6 w-11 rounded-full transition p-0.5 ${
-                  eventReminders ? 'bg-[#B5F36D]' : 'bg-white/15'
-                }`}
-                aria-label="Toggle Event Reminders"
-              >
-                <span
-                  className={`block h-5 w-5 rounded-full bg-[#08090D] transition-transform ${
-                    eventReminders ? 'translate-x-5' : 'translate-x-0'
-                  }`}
-                />
-              </button>
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-white/10 space-y-3">
-            <h3 className="text-sm font-semibold text-[#F5F5F5]">Venuza Account</h3>
-            <div className="rounded-2xl border border-[#748BFF]/30 bg-gradient-to-r from-[#171A28] via-[#15171D] to-[#1A2018] p-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div className="text-xs font-bold tracking-widest text-[#748BFF]">VENUZA ACCOUNT</div>
-                <div className="mt-1 text-sm font-semibold text-[#F5F5F5]">
-                  {user?.name} • Registered Account
-                </div>
-                <div className="text-xs text-[#9295A1]">
-                  Book events, save tickets, and access QR passes anytime
+                <div className="min-w-0 flex-1">
+                  {editing ? (
+                    <form onSubmit={handleSaveName} className="space-y-2">
+                      <input
+                        type="text"
+                        value={nameInput}
+                        onChange={(e) => setNameInput(e.target.value)}
+                        placeholder="Full Name"
+                        className="w-full rounded-xl border border-white/15 bg-[#11131A] px-3 py-1.5 text-sm text-[#F5F5F5] focus:border-[#B5F36D] focus:outline-none"
+                      />
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="submit"
+                          className="rounded-lg bg-[#B5F36D] px-3 py-1 text-xs font-bold text-[#08090D] hover:bg-[#c5f788] transition"
+                        >
+                          Save
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNameInput(displayName || user?.name || '');
+                            setEditing(false);
+                          }}
+                          className="rounded-lg border border-white/15 px-3 py-1 text-xs text-[#9295A1] hover:text-[#F5F5F5] transition"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
+                    <>
+                      <div className="flex items-center gap-2">
+                        <h2 className="font-display text-lg font-bold text-[#F5F5F5] truncate">
+                          {displayName || user?.name}
+                        </h2>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNameInput(displayName || user?.name || '');
+                            setEditing(true);
+                          }}
+                          className="rounded-lg border border-white/15 bg-[#11131A] px-2 py-0.5 text-[11px] font-medium text-[#9295A1] hover:text-[#F5F5F5] transition"
+                        >
+                          Edit
+                        </button>
+                      </div>
+                      <p className="text-xs text-[#9295A1] truncate">{user?.email}</p>
+                    </>
+                  )}
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="rounded-full bg-[#B5F36D]/15 border border-[#B5F36D]/30 px-3 py-1 text-xs font-semibold text-[#B5F36D]">
-                  Verified
+
+              <div className="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
+                <span className="text-[#9295A1]">Role</span>
+                <span className="rounded-full bg-[#A78BFA]/15 border border-[#A78BFA]/30 px-2.5 py-0.5 font-semibold text-[#A78BFA]">
+                  {user?.role}
                 </span>
-                <Link
-                  to="/membership"
-                  className="rounded-xl bg-[#B5F36D] px-3.5 py-1.5 text-xs font-bold text-[#08090D] hover:bg-[#c5f788] transition"
-                >
-                  Upgrade Plan
-                </Link>
               </div>
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-[#9295A1]">Status</span>
+                <span className="rounded-full bg-[#B5F36D]/15 border border-[#B5F36D]/30 px-2.5 py-0.5 font-semibold text-[#B5F36D]">
+                  Active
+                </span>
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-[#748BFF]/30 bg-gradient-to-br from-[#171A28] via-[#15171D] to-[#172016] p-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold tracking-widest text-[#748BFF]">VENUZA PASS</span>
+                <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#F5F5F5]">
+                  Free Tier
+                </span>
+              </div>
+              <p className="text-xs text-[#A0A4B0] leading-relaxed">
+                Upgrade to <strong className="text-[#F5F5F5]">Pro</strong> or{' '}
+                <strong className="text-[#F5F5F5]">Pro Plus</strong> for 0% booking fees, early ticket drops, and VIP lounge access.
+              </p>
+              <Link
+                to="/membership"
+                className="block w-full text-center rounded-xl bg-[#B5F36D] py-2.5 text-xs font-bold text-[#08090D] hover:bg-[#c5f788] transition"
+              >
+                Upgrade Plan →
+              </Link>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-4 text-xs text-[#9295A1]">
-              <Link to="/about" className="hover:text-[#F5F5F5] transition">
-                About Venuza
-              </Link>
-              <Link to="/terms" className="hover:text-[#F5F5F5] transition">
-                Terms &amp; Conditions
-              </Link>
-              <Link to="/privacy" className="hover:text-[#F5F5F5] transition">
-                Privacy Policy
-              </Link>
+          {/* Right Column: Actions & Settings */}
+          <div className="lg:col-span-2 space-y-6">
+            <div className="rounded-3xl border border-white/10 bg-[#15171D] p-6 space-y-4">
+              <h3 className="font-display text-base font-bold text-[#F5F5F5]">Quick Actions</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <Link
+                  to="/my-bookings"
+                  className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#11131A] p-4 hover:border-[#B5F36D]/40 transition"
+                >
+                  <Ticket className="h-5 w-5 text-[#B5F36D]" />
+                  <div>
+                    <div className="text-sm font-semibold text-[#F5F5F5]">My Tickets</div>
+                    <div className="text-xs text-[#9295A1]">View &amp; download QR passes</div>
+                  </div>
+                </Link>
+                <Link
+                  to="/events"
+                  className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#11131A] p-4 hover:border-[#B5F36D]/40 transition"
+                >
+                  <span className="text-lg">🎟️</span>
+                  <div>
+                    <div className="text-sm font-semibold text-[#F5F5F5]">Explore Events</div>
+                    <div className="text-xs text-[#9295A1]">Find concerts, sports &amp; more</div>
+                  </div>
+                </Link>
+                <Link
+                  to="/forgot-password"
+                  className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#11131A] p-4 hover:border-[#748BFF]/40 transition"
+                >
+                  <span className="text-lg">🔒</span>
+                  <div>
+                    <div className="text-sm font-semibold text-[#F5F5F5]">Reset Password</div>
+                    <div className="text-xs text-[#9295A1]">Update your account security</div>
+                  </div>
+                </Link>
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    className="flex items-center gap-3 rounded-2xl border border-[#A78BFA]/30 bg-[#A78BFA]/10 p-4 hover:bg-[#A78BFA]/20 transition"
+                  >
+                    <Shield className="h-5 w-5 text-[#A78BFA]" />
+                    <div>
+                      <div className="text-sm font-semibold text-[#A78BFA]">Admin Dashboard</div>
+                      <div className="text-xs text-[#A78BFA]/80">Manage events &amp; users</div>
+                    </div>
+                  </Link>
+                )}
+              </div>
             </div>
 
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm font-medium text-red-300 hover:bg-red-500/20 transition"
-            >
-              <LogOut className="h-4 w-4" />
-              Sign Out
-            </button>
+            <div className="rounded-3xl border border-white/10 bg-[#15171D] p-6 space-y-4">
+              <h3 className="font-display text-base font-bold text-[#F5F5F5]">Preferences &amp; Settings</h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#11131A] px-4 py-3.5">
+                  <div>
+                    <div className="text-sm font-medium text-[#F5F5F5]">Email Notifications</div>
+                    <div className="text-xs text-[#9295A1]">Receive booking confirmations and login alerts</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={toggleEmailAlerts}
+                    className={`h-6 w-11 shrink-0 rounded-full transition p-0.5 ${
+                      emailAlerts ? 'bg-[#B5F36D]' : 'bg-white/15'
+                    }`}
+                    aria-label="Toggle Email Notifications"
+                  >
+                    <span
+                      className={`block h-5 w-5 rounded-full bg-[#08090D] transition-transform ${
+                        emailAlerts ? 'translate-x-5' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#11131A] px-4 py-3.5">
+                  <div>
+                    <div className="text-sm font-medium text-[#F5F5F5]">Event Reminders</div>
+                    <div className="text-xs text-[#9295A1]">Get reminded before your upcoming events</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={toggleEventReminders}
+                    className={`h-6 w-11 shrink-0 rounded-full transition p-0.5 ${
+                      eventReminders ? 'bg-[#B5F36D]' : 'bg-white/15'
+                    }`}
+                    aria-label="Toggle Event Reminders"
+                  >
+                    <span
+                      className={`block h-5 w-5 rounded-full bg-[#08090D] transition-transform ${
+                        eventReminders ? 'translate-x-5' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-5 px-2 text-xs text-[#9295A1]">
+              <Link to="/about" className="hover:text-[#F5F5F5] transition">About Venuza</Link>
+              <Link to="/terms" className="hover:text-[#F5F5F5] transition">Terms &amp; Conditions</Link>
+              <Link to="/privacy" className="hover:text-[#F5F5F5] transition">Privacy Policy</Link>
+            </div>
           </div>
         </div>
       </div>
