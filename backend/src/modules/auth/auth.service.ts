@@ -60,7 +60,31 @@ export class AuthService {
     private readonly config: AuthConfig
   ) {}
 
-  async register(input: { name: string; email: string; password: string }) {
+  async register(input: {
+    name: string;
+    email: string;
+    password: string;
+    turnstileToken?: string;
+  }) {
+    const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+    if (turnstileSecret) {
+      if (!input.turnstileToken) {
+        throw new UnauthorizedError('Please complete the CAPTCHA verification');
+      }
+      const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          secret: turnstileSecret,
+          response: input.turnstileToken,
+        }),
+      });
+      const verifyData = (await verifyRes.json()) as { success?: boolean };
+      if (!verifyData.success) {
+        throw new UnauthorizedError('CAPTCHA verification failed. Please try again.');
+      }
+    }
+
     const normalizedEmail = input.email.trim().toLowerCase();
     const existing = await this.authRepo.findByEmail(normalizedEmail);
     if (existing) {

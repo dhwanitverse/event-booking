@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -34,6 +34,52 @@ export const RegisterPage: React.FC = () => {
   const { showToast } = useToast();
   const [showPassword, setShowPassword] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string>('');
+  const turnstileRef = useRef<HTMLDivElement | null>(null);
+  const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
+
+  useEffect(() => {
+    if (!turnstileSiteKey || !turnstileRef.current) return;
+
+    const renderWidget = () => {
+      const win = window as unknown as {
+        turnstile?: {
+          render: (
+            el: HTMLElement,
+            opts: { sitekey: string; theme?: string; callback: (token: string) => void }
+          ) => string;
+          remove?: (id: string) => void;
+        };
+      };
+      if (!win.turnstile || !turnstileRef.current) return undefined;
+      return win.turnstile.render(turnstileRef.current, {
+        sitekey: turnstileSiteKey,
+        theme: 'dark',
+        callback: (token: string) => setTurnstileToken(token),
+      });
+    };
+
+    let widgetId: string | undefined;
+    if ((window as unknown as { turnstile?: unknown }).turnstile) {
+      widgetId = renderWidget();
+    } else {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.defer = true;
+      script.onload = () => {
+        widgetId = renderWidget();
+      };
+      document.body.appendChild(script);
+    }
+
+    return () => {
+      const win = window as unknown as { turnstile?: { remove?: (id: string) => void } };
+      if (widgetId && win.turnstile?.remove) {
+        win.turnstile.remove(widgetId);
+      }
+    };
+  }, [turnstileSiteKey]);
 
   const {
     register,
@@ -45,11 +91,16 @@ export const RegisterPage: React.FC = () => {
 
   const onSubmit = async (data: RegisterForm) => {
     setApiError(null);
+    if (turnstileSiteKey && !turnstileToken) {
+      setApiError('Please complete the CAPTCHA verification.');
+      return;
+    }
     try {
       const res = await registerUser({
         name: data.name,
         email: data.email,
         password: data.password,
+        turnstileToken: turnstileToken || undefined,
       });
       login(res.user, res.token);
       showToast('Account created! Welcome to VENUZA.', 'success');
@@ -223,6 +274,8 @@ export const RegisterPage: React.FC = () => {
             {errors.acceptTerms && (
               <p className="text-xs text-red-400">{errors.acceptTerms.message}</p>
             )}
+
+            {turnstileSiteKey && <div ref={turnstileRef} className="my-2" />}
 
             <button
               type="submit"

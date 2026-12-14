@@ -10,6 +10,7 @@ export async function registerUser(payload: {
   name: string;
   email: string;
   password: string;
+  turnstileToken?: string;
 }): Promise<AuthResponse> {
   const res = await apiClient.post<{ data: AuthResponse }>('/auth/register', payload);
   return res.data.data;
