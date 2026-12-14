@@ -384,9 +384,9 @@ export const MembershipPage: React.FC = () => {
     <MainLayout>
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center space-y-2">
-          <span className="inline-block rounded-full bg-[#B5F36D]/15 border border-[#B5F36D]/30 px-3 py-1 text-xs font-semibold text-[#B5F36D]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#748BFF]">
             VENUZA MEMBERSHIP
-          </span>
+          </p>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F5F5F5]">
             Upgrade Your Event Experience
           </h1>
