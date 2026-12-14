@@ -65,6 +65,11 @@ export const WishlistPage: React.FC = () => {
 export const ProfilePage: React.FC = () => {
   const { user, logout, isAdmin } = useAuth();
   const navigate = useNavigate();
+  const [editing, setEditing] = React.useState(false);
+  const [displayName, setDisplayName] = React.useState<string>(
+    () => localStorage.getItem('venuza_custom_name') || user?.name || ''
+  );
+  const [nameInput, setNameInput] = React.useState<string>(displayName);
   const [emailAlerts, setEmailAlerts] = React.useState<boolean>(() => {
     return localStorage.getItem('venuza_pref_email_alerts') !== 'false';
   });
@@ -84,6 +89,15 @@ export const ProfilePage: React.FC = () => {
     localStorage.setItem('venuza_pref_event_reminders', String(next));
   };
 
+  const handleSaveName = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = nameInput.trim();
+    if (!trimmed) return;
+    setDisplayName(trimmed);
+    localStorage.setItem('venuza_custom_name', trimmed);
+    setEditing(false);
+  };
+
   const handleLogout = () => {
     logout();
     navigate('/login');
@@ -99,8 +113,50 @@ export const ProfilePage: React.FC = () => {
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#B5F36D]/15 border border-[#B5F36D]/30 text-[#B5F36D]">
               <UserIcon className="h-7 w-7" />
             </div>
-            <div>
-              <h2 className="font-display text-xl font-bold text-[#F5F5F5]">{user?.name}</h2>
+            <div className="flex-1 min-w-0">
+              {editing ? (
+                <form onSubmit={handleSaveName} className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    value={nameInput}
+                    onChange={(e) => setNameInput(e.target.value)}
+                    placeholder="Full Name"
+                    className="rounded-xl border border-white/15 bg-[#11131A] px-3 py-1.5 text-sm text-[#F5F5F5] focus:border-[#B5F36D] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="rounded-xl bg-[#B5F36D] px-3 py-1.5 text-xs font-bold text-[#08090D] hover:bg-[#c5f788] transition"
+                  >
+                    Save
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNameInput(displayName || user?.name || '');
+                      setEditing(false);
+                    }}
+                    className="rounded-xl border border-white/15 px-3 py-1.5 text-xs text-[#9295A1] hover:text-[#F5F5F5] transition"
+                  >
+                    Cancel
+                  </button>
+                </form>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <h2 className="font-display text-xl font-bold text-[#F5F5F5]">
+                    {displayName || user?.name}
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNameInput(displayName || user?.name || '');
+                      setEditing(true);
+                    }}
+                    className="rounded-lg border border-white/15 bg-[#11131A] px-2.5 py-0.5 text-[11px] font-medium text-[#9295A1] hover:text-[#F5F5F5] hover:border-white/30 transition"
+                  >
+                    Edit
+                  </button>
+                </div>
+              )}
               <p className="text-sm text-[#9295A1]">{user?.email}</p>
               <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#A78BFA]/15 border border-[#A78BFA]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#A78BFA]">
                 {user?.role}
