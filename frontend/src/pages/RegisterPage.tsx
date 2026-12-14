@@ -36,6 +36,7 @@ export const RegisterPage: React.FC = () => {
   const [apiError, setApiError] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string>('');
   const turnstileRef = useRef<HTMLDivElement | null>(null);
+  const widgetIdRef = useRef<string | undefined>(undefined);
   const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 
   useEffect(() => {
@@ -49,6 +50,7 @@ export const RegisterPage: React.FC = () => {
             opts: { sitekey: string; theme?: string; callback: (token: string) => void }
           ) => string;
           remove?: (id: string) => void;
+          reset?: (id: string) => void;
         };
       };
       if (!win.turnstile || !turnstileRef.current) return undefined;
@@ -59,24 +61,23 @@ export const RegisterPage: React.FC = () => {
       });
     };
 
-    let widgetId: string | undefined;
     if ((window as unknown as { turnstile?: unknown }).turnstile) {
-      widgetId = renderWidget();
+      widgetIdRef.current = renderWidget();
     } else {
       const script = document.createElement('script');
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       script.async = true;
       script.defer = true;
       script.onload = () => {
-        widgetId = renderWidget();
+        widgetIdRef.current = renderWidget();
       };
       document.body.appendChild(script);
     }
 
     return () => {
       const win = window as unknown as { turnstile?: { remove?: (id: string) => void } };
-      if (widgetId && win.turnstile?.remove) {
-        win.turnstile.remove(widgetId);
+      if (widgetIdRef.current && win.turnstile?.remove) {
+        win.turnstile.remove(widgetIdRef.current);
       }
     };
   }, [turnstileSiteKey]);
@@ -107,6 +108,11 @@ export const RegisterPage: React.FC = () => {
       navigate('/');
     } catch (err) {
       setApiError(getApiErrorMessage(err, 'Registration failed'));
+      setTurnstileToken('');
+      const win = window as unknown as { turnstile?: { reset?: (id: string) => void } };
+      if (widgetIdRef.current && win.turnstile?.reset) {
+        win.turnstile.reset(widgetIdRef.current);
+      }
     }
   };
 
