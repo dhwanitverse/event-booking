@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { LogOut, Shield, Ticket, User as UserIcon } from 'lucide-react';
+import { LogOut, Pencil, Shield, Ticket, User as UserIcon } from 'lucide-react';
 import { MainLayout } from '../layouts/MainLayout';
 import { useAuth } from '../context/AuthContext';
 import { useWishlist } from '../hooks/useWishlist';
@@ -170,9 +170,10 @@ export const ProfilePage: React.FC = () => {
                             setNameInput(displayName || user?.name || '');
                             setEditing(true);
                           }}
-                          className="rounded-lg border border-white/15 bg-[#11131A] px-2 py-0.5 text-[11px] font-medium text-[#9295A1] hover:text-[#F5F5F5] transition"
+                          aria-label="Edit name"
+                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#11131A] text-[#9295A1] hover:border-[#B5F36D]/40 hover:text-[#B5F36D] transition"
                         >
-                          Edit
+                          <Pencil className="h-3.5 w-3.5" />
                         </button>
                       </div>
                       <p className="text-xs text-[#9295A1] truncate">{user?.email}</p>
