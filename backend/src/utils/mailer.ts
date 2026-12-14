@@ -1,24 +1,12 @@
 import nodemailer from 'nodemailer';
 
 export function isMailerConfigured(): boolean {
-  return Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
+  return Boolean(process.env.RESEND_API_KEY || (process.env.SMTP_USER && process.env.SMTP_PASS));
 }
 
 export async function sendPasswordResetEmail(to: string, resetUrl: string): Promise<void> {
-  const host = process.env.SMTP_HOST || 'smtp.gmail.com';
-  const port = Number(process.env.SMTP_PORT || 587);
-  const secure = process.env.SMTP_SECURE === 'true' || port === 465;
-  const user = process.env.SMTP_USER!;
-  const pass = process.env.SMTP_PASS!;
-  const fromEmail = process.env.SMTP_FROM_EMAIL || user;
+  const fromEmail = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER || 'onboarding@resend.dev';
   const fromName = process.env.SMTP_FROM_NAME || 'Venuza';
-
-  const transporter = nodemailer.createTransport({
-    host,
-    port,
-    secure,
-    auth: { user, pass },
-  });
 
   const text = [
     'Hello,',
@@ -60,10 +48,49 @@ export async function sendPasswordResetEmail(to: string, resetUrl: string): Prom
     </div>
   `;
 
+  const subject = 'Reset Your Venuza Account Password';
+  const from = `"${fromName}" <${fromEmail}>`;
+
+  if (process.env.RESEND_API_KEY) {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from,
+        to,
+        subject,
+        text,
+        html,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorBody = await response.text();
+      throw new Error(`Resend API error (${response.status}): ${errorBody}`);
+    }
+    return;
+  }
+
+  const host = process.env.SMTP_HOST || 'smtp.gmail.com';
+  const port = Number(process.env.SMTP_PORT || 587);
+  const secure = process.env.SMTP_SECURE === 'true' || port === 465;
+  const user = process.env.SMTP_USER!;
+  const pass = process.env.SMTP_PASS!;
+
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure,
+    auth: { user, pass },
+  });
+
   await transporter.sendMail({
-    from: `"${fromName}" <${fromEmail}>`,
+    from,
     to,
-    subject: 'Reset Your Venuza Account Password',
+    subject,
     text,
     html,
   });
