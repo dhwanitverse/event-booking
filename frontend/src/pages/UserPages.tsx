@@ -365,7 +365,7 @@ export const MembershipPage: React.FC = () => {
     },
     {
       name: 'Venuza Pro Plus',
-      price: '₹599',
+      price: '₹999',
       period: '/ month',
       badge: 'Best Value',
       accent: 'border-[#B5F36D]/50',
