@@ -211,9 +211,17 @@ export const ProfilePage: React.FC = () => {
                   Book events, save tickets, and access QR passes anytime
                 </div>
               </div>
-              <span className="rounded-full bg-[#B5F36D]/15 border border-[#B5F36D]/30 px-3 py-1 text-xs font-semibold text-[#B5F36D]">
-                Verified
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="rounded-full bg-[#B5F36D]/15 border border-[#B5F36D]/30 px-3 py-1 text-xs font-semibold text-[#B5F36D]">
+                  Verified
+                </span>
+                <Link
+                  to="/membership"
+                  className="rounded-xl bg-[#B5F36D] px-3.5 py-1.5 text-xs font-bold text-[#08090D] hover:bg-[#c5f788] transition"
+                >
+                  Upgrade Plan
+                </Link>
+              </div>
             </div>
           </div>
 
@@ -239,6 +247,117 @@ export const ProfilePage: React.FC = () => {
               Sign Out
             </button>
           </div>
+        </div>
+      </div>
+    </MainLayout>
+  );
+};
+
+export const MembershipPage: React.FC = () => {
+  const tiers = [
+    {
+      name: 'Registered',
+      price: 'Free',
+      period: 'Forever',
+      badge: 'Current Plan',
+      accent: 'border-white/10',
+      benefits: [
+        'Browse all live concerts, sports & theatre',
+        'Instant digital QR tickets',
+        'Wishlist & event reminders',
+        'Standard customer support',
+      ],
+      cta: 'Active Plan',
+      disabled: true,
+    },
+    {
+      name: 'Venuza Pro',
+      price: '₹299',
+      period: '/ month',
+      badge: 'Popular',
+      accent: 'border-[#748BFF]/40',
+      benefits: [
+        '24-hour early access to ticket drops',
+        '0% convenience & platform fees',
+        'Priority email & chat support',
+        'Instant seat upgrade alerts',
+      ],
+      cta: 'Upgrade to Pro',
+      disabled: false,
+    },
+    {
+      name: 'Venuza Pro Plus',
+      price: '₹599',
+      period: '/ month',
+      badge: 'Best Value',
+      accent: 'border-[#B5F36D]/50',
+      benefits: [
+        'Everything in Venuza Pro',
+        'VIP lounge & fast-track venue entry',
+        'Free ticket transfers & flexible rescheduling',
+        'Exclusive backstage & meet-and-greet drops',
+      ],
+      cta: 'Upgrade to Pro Plus',
+      disabled: false,
+    },
+  ];
+
+  return (
+    <MainLayout>
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
+        <div className="text-center space-y-2">
+          <span className="inline-block rounded-full bg-[#B5F36D]/15 border border-[#B5F36D]/30 px-3 py-1 text-xs font-semibold text-[#B5F36D]">
+            VENUZA MEMBERSHIP
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F5F5F5]">
+            Upgrade Your Event Experience
+          </h1>
+          <p className="text-sm text-[#9295A1] max-w-xl mx-auto">
+            Unlock early ticket access, zero booking fees, and VIP venue perks with Venuza Pro &amp; Pro Plus.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {tiers.map((tier) => (
+            <div
+              key={tier.name}
+              className={`rounded-3xl border ${tier.accent} bg-[#15171D] p-6 flex flex-col justify-between space-y-6`}
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-display text-xl font-bold text-[#F5F5F5]">{tier.name}</h2>
+                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#F5F5F5]">
+                    {tier.badge}
+                  </span>
+                </div>
+                <div className="flex items-baseline gap-1">
+                  <span className="font-display text-3xl font-bold text-[#F5F5F5]">{tier.price}</span>
+                  <span className="text-xs text-[#9295A1]">{tier.period}</span>
+                </div>
+                <ul className="space-y-2.5 text-sm text-[#A0A4B0]">
+                  {tier.benefits.map((b) => (
+                    <li key={b} className="flex items-start gap-2">
+                      <span className="text-[#B5F36D] font-bold">✓</span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                disabled={tier.disabled}
+                onClick={() => alert(`${tier.name} checkout coming soon!`)}
+                className={`w-full rounded-xl py-3 text-sm font-bold transition ${
+                  tier.disabled
+                    ? 'bg-white/10 text-[#9295A1] cursor-not-allowed'
+                    : 'bg-[#B5F36D] text-[#08090D] hover:bg-[#c5f788]'
+                }`}
+              >
+                {tier.cta}
+              </button>
+            </div>
+          ))}
         </div>
       </div>
     </MainLayout>

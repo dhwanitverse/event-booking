@@ -14,7 +14,7 @@ import { ForgotPasswordPage, ResetPasswordPage, EmailVerificationPage } from './
 import { CheckoutPage } from './pages/CheckoutPage';
 import { BookingConfirmationPage } from './pages/BookingConfirmationPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
-import { WishlistPage, ProfilePage } from './pages/UserPages';
+import { WishlistPage, ProfilePage, MembershipPage } from './pages/UserPages';
 import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
 import { AdminEventsPage } from './pages/admin/AdminEventsPage';
 import { AdminCreateEventPage } from './pages/admin/AdminCreateEventPage';
@@ -75,6 +75,7 @@ export function App() {
               <Route path="/my-bookings" element={<MyBookingsPage />} />
               <Route path="/wishlist" element={<WishlistPage />} />
               <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/membership" element={<MembershipPage />} />
             </Route>
 
             {/* Admin Routes */}
