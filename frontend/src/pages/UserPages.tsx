@@ -130,55 +130,10 @@ export const ProfilePage: React.FC = () => {
                   <UserIcon className="h-7 w-7" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  {editing ? (
-                    <form onSubmit={handleSaveName} className="space-y-2">
-                      <input
-                        type="text"
-                        value={nameInput}
-                        onChange={(e) => setNameInput(e.target.value)}
-                        placeholder="Full Name"
-                        className="w-full rounded-xl border border-white/15 bg-[#11131A] px-3 py-1.5 text-sm text-[#F5F5F5] focus:border-[#B5F36D] focus:outline-none"
-                      />
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="submit"
-                          className="rounded-lg bg-[#B5F36D] px-3 py-1 text-xs font-bold text-[#08090D] hover:bg-[#c5f788] transition"
-                        >
-                          Save
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setNameInput(displayName || user?.name || '');
-                            setEditing(false);
-                          }}
-                          className="rounded-lg border border-white/15 px-3 py-1 text-xs text-[#9295A1] hover:text-[#F5F5F5] transition"
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    </form>
-                  ) : (
-                    <>
-                      <div className="flex items-center gap-2">
-                        <h2 className="font-display text-lg font-bold text-[#F5F5F5] truncate">
-                          {displayName || user?.name}
-                        </h2>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setNameInput(displayName || user?.name || '');
-                            setEditing(true);
-                          }}
-                          aria-label="Edit name"
-                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#11131A] text-[#9295A1] hover:border-[#B5F36D]/40 hover:text-[#B5F36D] transition"
-                        >
-                          <Pencil className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                      <p className="text-xs text-[#9295A1] truncate">{user?.email}</p>
-                    </>
-                  )}
+                  <h2 className="font-display text-lg font-bold text-[#F5F5F5] break-words">
+                    {displayName || user?.name}
+                  </h2>
+                  <p className="text-xs text-[#9295A1] break-all">{user?.email}</p>
                 </div>
               </div>
             </div>
@@ -203,8 +158,72 @@ export const ProfilePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Actions & Settings */}
+          {/* Right Column: Account Details, Actions & Settings */}
           <div className="lg:col-span-2 space-y-6">
+            <div className="rounded-3xl border border-white/10 bg-[#15171D] p-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="font-display text-base font-bold text-[#F5F5F5]">Account Details</h3>
+                {!editing && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNameInput(displayName || user?.name || '');
+                      setEditing(true);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#11131A] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] hover:border-[#B5F36D]/40 transition"
+                  >
+                    <Pencil className="h-3.5 w-3.5 text-[#B5F36D]" />
+                    Edit
+                  </button>
+                )}
+              </div>
+
+              {editing ? (
+                <form onSubmit={handleSaveName} className="flex flex-col sm:flex-row gap-3">
+                  <input
+                    type="text"
+                    value={nameInput}
+                    onChange={(e) => setNameInput(e.target.value)}
+                    placeholder="Full Name"
+                    className="flex-1 rounded-xl border border-white/15 bg-[#11131A] px-3.5 py-2 text-sm text-[#F5F5F5] focus:border-[#B5F36D] focus:outline-none"
+                  />
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="submit"
+                      className="rounded-xl bg-[#B5F36D] px-4 py-2 text-xs font-bold text-[#08090D] hover:bg-[#c5f788] transition"
+                    >
+                      Save
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setNameInput(displayName || user?.name || '');
+                        setEditing(false);
+                      }}
+                      className="rounded-xl border border-white/15 px-4 py-2 text-xs text-[#9295A1] hover:text-[#F5F5F5] transition"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="rounded-2xl border border-white/10 bg-[#11131A] p-3.5">
+                    <div className="text-[11px] uppercase tracking-wider text-[#9295A1]">Full Name</div>
+                    <div className="mt-1 text-sm font-semibold text-[#F5F5F5] break-words">
+                      {displayName || user?.name}
+                    </div>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-[#11131A] p-3.5">
+                    <div className="text-[11px] uppercase tracking-wider text-[#9295A1]">Email</div>
+                    <div className="mt-1 text-sm font-semibold text-[#F5F5F5] break-all">
+                      {user?.email}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
             <div className="rounded-3xl border border-white/10 bg-[#15171D] p-6 space-y-4">
               <h3 className="font-display text-base font-bold text-[#F5F5F5]">Quick Actions</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
