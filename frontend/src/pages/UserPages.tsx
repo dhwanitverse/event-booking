@@ -65,6 +65,24 @@ export const WishlistPage: React.FC = () => {
 export const ProfilePage: React.FC = () => {
   const { user, logout, isAdmin } = useAuth();
   const navigate = useNavigate();
+  const [emailAlerts, setEmailAlerts] = React.useState<boolean>(() => {
+    return localStorage.getItem('venuza_pref_email_alerts') !== 'false';
+  });
+  const [eventReminders, setEventReminders] = React.useState<boolean>(() => {
+    return localStorage.getItem('venuza_pref_event_reminders') !== 'false';
+  });
+
+  const toggleEmailAlerts = () => {
+    const next = !emailAlerts;
+    setEmailAlerts(next);
+    localStorage.setItem('venuza_pref_email_alerts', String(next));
+  };
+
+  const toggleEventReminders = () => {
+    const next = !eventReminders;
+    setEventReminders(next);
+    localStorage.setItem('venuza_pref_event_reminders', String(next));
+  };
 
   const handleLogout = () => {
     logout();
@@ -134,6 +152,51 @@ export const ProfilePage: React.FC = () => {
                 Admin Dashboard
               </Link>
             )}
+          </div>
+
+          <div className="pt-4 border-t border-white/10 space-y-3">
+            <h3 className="text-sm font-semibold text-[#F5F5F5]">Preferences & Settings</h3>
+            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#11131A] px-4 py-3">
+              <div>
+                <div className="text-sm font-medium text-[#F5F5F5]">Email Notifications</div>
+                <div className="text-xs text-[#9295A1]">Receive booking confirmations and login alerts</div>
+              </div>
+              <button
+                type="button"
+                onClick={toggleEmailAlerts}
+                className={`h-6 w-11 rounded-full transition p-0.5 ${
+                  emailAlerts ? 'bg-[#B5F36D]' : 'bg-white/15'
+                }`}
+                aria-label="Toggle Email Notifications"
+              >
+                <span
+                  className={`block h-5 w-5 rounded-full bg-[#08090D] transition-transform ${
+                    emailAlerts ? 'translate-x-5' : 'translate-x-0'
+                  }`}
+                />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#11131A] px-4 py-3">
+              <div>
+                <div className="text-sm font-medium text-[#F5F5F5]">Event Reminders</div>
+                <div className="text-xs text-[#9295A1]">Get reminded before your upcoming events</div>
+              </div>
+              <button
+                type="button"
+                onClick={toggleEventReminders}
+                className={`h-6 w-11 rounded-full transition p-0.5 ${
+                  eventReminders ? 'bg-[#B5F36D]' : 'bg-white/15'
+                }`}
+                aria-label="Toggle Event Reminders"
+              >
+                <span
+                  className={`block h-5 w-5 rounded-full bg-[#08090D] transition-transform ${
+                    eventReminders ? 'translate-x-5' : 'translate-x-0'
+                  }`}
+                />
+              </button>
+            </div>
           </div>
 
           <button
