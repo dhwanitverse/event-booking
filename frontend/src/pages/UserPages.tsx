@@ -90,13 +90,40 @@ export const ProfilePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-white/10">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/10">
+            <div className="rounded-xl border border-white/10 bg-[#11131A] p-3.5">
+              <div className="text-[11px] uppercase tracking-wider text-[#9295A1]">Full Name</div>
+              <div className="mt-1 text-sm font-semibold text-[#F5F5F5] truncate">{user?.name}</div>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-[#11131A] p-3.5">
+              <div className="text-[11px] uppercase tracking-wider text-[#9295A1]">Email</div>
+              <div className="mt-1 text-sm font-semibold text-[#F5F5F5] truncate">{user?.email}</div>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-[#11131A] p-3.5">
+              <div className="text-[11px] uppercase tracking-wider text-[#9295A1]">Account Status</div>
+              <div className="mt-1 text-sm font-semibold text-[#B5F36D]">Active</div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <Link
               to="/my-bookings"
               className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#11131A] py-3 text-sm font-medium text-[#F5F5F5] hover:border-[#B5F36D]/40 transition"
             >
               <Ticket className="h-4 w-4 text-[#B5F36D]" />
               My Tickets
+            </Link>
+            <Link
+              to="/events"
+              className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#11131A] py-3 text-sm font-medium text-[#F5F5F5] hover:border-[#B5F36D]/40 transition"
+            >
+              Explore Events
+            </Link>
+            <Link
+              to="/forgot-password"
+              className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#11131A] py-3 text-sm font-medium text-[#F5F5F5] hover:border-[#748BFF]/40 transition"
+            >
+              Change / Reset Password
             </Link>
             {isAdmin && (
               <Link
