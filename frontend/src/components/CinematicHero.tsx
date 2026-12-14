@@ -181,7 +181,7 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({ totalEvents }) => 
                     <Barcode value="NEON-NIGHTS-2027-001" height={26} />
                   </div>
                 </div>
-                <QRCode value="TICKETVERSE:NEON-NIGHTS-2027:001" size={72} />
+                <QRCode value="VENUZA:NEON-NIGHTS-2027:001" size={72} />
               </div>
             </div>
           </div>

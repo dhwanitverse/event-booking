@@ -38,7 +38,7 @@ export function LivingTicketHero() {
 
         <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#55D6BE] border-b border-zinc-800 pb-2 mb-3">
           <span className="inline-flex items-center gap-1">
-            <Sparkles className="w-3 h-3" /> TICKETVERSE PASS
+            <Sparkles className="w-3 h-3" /> VENUZA PASS
           </span>
           <span>VIP ACCESS</span>
         </div>

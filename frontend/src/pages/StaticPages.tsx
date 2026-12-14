@@ -5,9 +5,9 @@ import { useToast } from '../context/ToastContext';
 export const AboutPage: React.FC = () => (
   <MainLayout>
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 space-y-6">
-      <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F5F5F5]">About TICKETVERSE</h1>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F5F5F5]">About VENUZA</h1>
       <p className="text-[#9295A1] leading-relaxed">
-        TICKETVERSE is a modern event ticketing platform built for live music, conferences, sports, and theatre.
+        VENUZA is a modern event ticketing platform built for live music, conferences, sports, and theatre.
         Every booking generates a verifiable digital pass with real-time seat inventory and instant confirmation.
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
@@ -125,7 +125,7 @@ export const TermsPage: React.FC = () => (
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 space-y-4">
       <h1 className="font-display text-3xl font-bold text-[#F5F5F5]">Terms & Conditions</h1>
       <p className="text-sm text-[#9295A1] leading-relaxed">
-        By using TICKETVERSE, you agree to provide accurate account information, respect venue entry rules, and refrain from unauthorized ticket resale or automated scraping.
+        By using VENUZA, you agree to provide accurate account information, respect venue entry rules, and refrain from unauthorized ticket resale or automated scraping.
       </p>
     </div>
   </MainLayout>
@@ -136,7 +136,7 @@ export const PrivacyPage: React.FC = () => (
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 space-y-4">
       <h1 className="font-display text-3xl font-bold text-[#F5F5F5]">Privacy Policy</h1>
       <p className="text-sm text-[#9295A1] leading-relaxed">
-        TICKETVERSE stores only the account and booking data required to issue and verify your event passes. Passwords are hashed and never stored in plain text.
+        VENUZA stores only the account and booking data required to issue and verify your event passes. Passwords are hashed and never stored in plain text.
       </p>
     </div>
   </MainLayout>
@@ -158,7 +158,7 @@ export const MaintenancePage: React.FC = () => (
     <div className="mx-auto max-w-2xl px-4 py-24 text-center space-y-4">
       <h1 className="font-display text-3xl font-bold text-[#F5F5F5]">Scheduled Maintenance</h1>
       <p className="text-sm text-[#9295A1]">
-        TICKETVERSE is currently performing system updates. Please check back shortly.
+        VENUZA is currently performing system updates. Please check back shortly.
       </p>
     </div>
   </MainLayout>

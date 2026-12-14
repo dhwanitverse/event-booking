@@ -36,7 +36,7 @@ export const CyberTicketCard: React.FC<CyberTicketCardProps> = ({ event }) => {
                       strokeLinejoin="round"
                     />
                   </svg>
-                  TICKETVERSE
+                  VENUZA
                 </div>
                 <div className="tv-ct-type">{event.category}</div>
               </div>

@@ -72,9 +72,9 @@ export const LoginPage: React.FC = () => {
           <div className="my-5 perforation-line-x" />
           <div className="flex items-center justify-between gap-4">
             <div className="flex-1 text-[#9295A1]/70">
-              <Barcode value="TICKETVERSE-LOGIN-PASS" height={28} />
+              <Barcode value="VENUZA-LOGIN-PASS" height={28} />
             </div>
-            <QRCode value="TICKETVERSE-AUTH" size={68} />
+            <QRCode value="VENUZA-AUTH" size={68} />
           </div>
         </div>
 

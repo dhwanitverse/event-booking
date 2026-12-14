@@ -53,14 +53,14 @@ export const AboutPage: React.FC = () => {
             <div className="lg:col-span-7 space-y-6">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#B5F36D]/30 bg-[#B5F36D]/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#B5F36D]">
                 <Sparkles className="h-3.5 w-3.5" />
-                About TICKETVERSE
+                About VENUZA
               </span>
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F5F5F5] leading-[1.05]">
                 MORE THAN TICKETS.{' '}
                 <span className="text-[#B5F36D]">WE CREATE EXPERIENCES.</span>
               </h1>
               <p className="max-w-xl text-base sm:text-lg text-[#9295A1] leading-relaxed">
-                TICKETVERSE is an event discovery and ticket booking platform designed to bring people closer to the experiences they love.
+                VENUZA is an event discovery and ticket booking platform designed to bring people closer to the experiences they love.
               </p>
             </div>
 
@@ -74,16 +74,16 @@ export const AboutPage: React.FC = () => {
                 <div className="p-6 space-y-4">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold uppercase tracking-widest text-[#B5F36D]">
-                      TICKETVERSE PASS
+                      VENUZA PASS
                     </span>
                     <span className="font-mono text-[#9295A1]">EST. 2026</span>
                   </div>
                   <div className="perforation-line-x" />
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex-1 text-[#9295A1]/80">
-                      <Barcode value="TICKETVERSE-ABOUT-PASS" height={24} />
+                      <Barcode value="VENUZA-ABOUT-PASS" height={24} />
                     </div>
-                    <QRCode value="TICKETVERSE-ABOUT" size={60} />
+                    <QRCode value="VENUZA-ABOUT" size={60} />
                   </div>
                 </div>
               </div>
@@ -96,7 +96,7 @@ export const AboutPage: React.FC = () => {
       <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8 space-y-4">
         <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F5F5]">Our Story</h2>
         <p className="text-[#9295A1] leading-relaxed">
-          Finding great live events shouldn&apos;t feel cluttered or complicated. TICKETVERSE was built to unify event discovery, real-time seat availability, and instant digital ticketing into one clean, dependable platform—so you can spend less time searching and more time experiencing.
+          Finding great live events shouldn&apos;t feel cluttered or complicated. VENUZA was built to unify event discovery, real-time seat availability, and instant digital ticketing into one clean, dependable platform—so you can spend less time searching and more time experiencing.
         </p>
       </section>
 
@@ -137,10 +137,10 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. Why TICKETVERSE? */}
+      {/* 6. Why VENUZA? */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 space-y-8">
         <div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F5F5]">Why TICKETVERSE?</h2>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F5F5]">Why VENUZA?</h2>
           <p className="mt-1 text-sm text-[#9295A1]">Built for speed, clarity, and reliable entry.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

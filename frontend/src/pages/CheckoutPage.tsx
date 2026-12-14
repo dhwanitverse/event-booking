@@ -112,7 +112,7 @@ export const CheckoutPage: React.FC = () => {
             <div className="rounded-2xl border border-white/10 bg-[#15171D] p-6 space-y-3">
               <h2 className="font-display text-lg font-semibold text-[#F5F5F5]">Booking Confirmation</h2>
               <p className="text-xs text-[#9295A1]">
-                Confirming reserves your seats immediately in the TICKETVERSE database and issues your verifiable digital pass.
+                Confirming reserves your seats immediately in the VENUZA database and issues your verifiable digital pass.
               </p>
             </div>
           </div>

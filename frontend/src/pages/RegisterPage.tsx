@@ -52,7 +52,7 @@ export const RegisterPage: React.FC = () => {
         password: data.password,
       });
       login(res.user, res.token);
-      showToast('Account created! Welcome to TICKETVERSE.', 'success');
+      showToast('Account created! Welcome to VENUZA.', 'success');
       navigate('/');
     } catch (err) {
       setApiError(getApiErrorMessage(err, 'Registration failed'));
@@ -86,9 +86,9 @@ export const RegisterPage: React.FC = () => {
           <div className="my-5 perforation-line-x" />
           <div className="flex items-center justify-between gap-4">
             <div className="flex-1 text-[#9295A1]/70">
-              <Barcode value="TICKETVERSE-NEW-MEMBER" height={28} />
+              <Barcode value="VENUZA-NEW-MEMBER" height={28} />
             </div>
-            <QRCode value="TICKETVERSE-REGISTER" size={68} />
+            <QRCode value="VENUZA-REGISTER" size={68} />
           </div>
         </div>
 
@@ -111,7 +111,7 @@ export const RegisterPage: React.FC = () => {
             </Link>
             <h1 className="font-display text-3xl font-bold text-[#F5F5F5]">Create Account</h1>
             <p className="mt-1.5 text-sm text-[#9295A1]">
-              Join TICKETVERSE and get inside the best live events.
+              Join VENUZA and get inside the best live events.
             </p>
           </div>
 

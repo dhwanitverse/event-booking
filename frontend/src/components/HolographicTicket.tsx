@@ -121,7 +121,7 @@ export const HolographicTicket: React.FC<HolographicTicketProps> = ({
                 <div className="flex-1 text-[#9295A1]/70">
                   <Barcode value={event.eventCode} height={28} />
                 </div>
-                <QRCode value={`TICKETVERSE:${event.id}:${event.eventCode}`} size={64} />
+                <QRCode value={`VENUZA:${event.id}:${event.eventCode}`} size={64} />
               </div>
 
               <div className="flex gap-2">

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const STORAGE_KEY = 'ticketverse_wishlist';
+const STORAGE_KEY = 'venuza_wishlist';
 
 export function useWishlist() {
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => {

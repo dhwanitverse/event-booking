@@ -30,7 +30,7 @@ export const DigitalTicket: React.FC<DigitalTicketProps> = ({
     minute: '2-digit',
   });
 
-  const verificationPayload = `TICKETVERSE:${booking.id}:${booking.event.eventCode}:${booking.tickets}`;
+  const verificationPayload = `VENUZA:${booking.id}:${booking.event.eventCode}:${booking.tickets}`;
 
   const handlePrint = () => {
     window.print();
@@ -76,7 +76,7 @@ export const DigitalTicket: React.FC<DigitalTicketProps> = ({
     // Left Section: Event Info
     ctx.fillStyle = '#B5F36D';
     ctx.font = 'bold 14px Inter, sans-serif';
-    ctx.fillText(`TICKETVERSE  •  ${booking.event.eventCode}  •  ${booking.status}`, 40, 56);
+    ctx.fillText(`VENUZA  •  ${booking.event.eventCode}  •  ${booking.status}`, 40, 56);
 
     ctx.fillStyle = '#F5F5F5';
     ctx.font = 'bold 34px "Space Grotesk", Inter, sans-serif';
@@ -171,7 +171,7 @@ export const DigitalTicket: React.FC<DigitalTicketProps> = ({
     const url = canvas.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = url;
-    a.download = `ticketverse-${booking.event.eventCode}-${booking.id.slice(-6)}.png`;
+    a.download = `venuza-${booking.event.eventCode}-${booking.id.slice(-6)}.png`;
     a.click();
   };
 

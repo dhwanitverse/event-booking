@@ -48,7 +48,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <p>© {new Date().getFullYear()} TICKETVERSE. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} VENUZA. All rights reserved.</p>
           <p className="text-[#9295A1]">Verified Digital Passes • Instant Seat Confirmation</p>
         </div>
       </div>
