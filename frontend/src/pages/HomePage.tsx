@@ -267,9 +267,9 @@ export const HomePage: React.FC = () => {
         <div className="relative overflow-hidden rounded-3xl border border-[#B5F36D]/30 bg-gradient-to-r from-[#141827] via-[#15171D] to-[#172016] p-6 sm:p-10">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#B5F36D]/15 border border-[#B5F36D]/30 px-3 py-1 text-[11px] font-bold tracking-wider text-[#B5F36D]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#748BFF]">
                 VENUZA PRO &amp; PRO PLUS
-              </div>
+              </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F5F5]">
                 Unlock 0% Booking Fees, Early Drops &amp; VIP Lounge Access
               </h2>
