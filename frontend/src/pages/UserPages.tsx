@@ -199,14 +199,46 @@ export const ProfilePage: React.FC = () => {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm font-medium text-red-300 hover:bg-red-500/20 transition"
-          >
-            <LogOut className="h-4 w-4" />
-            Sign Out
-          </button>
+          <div className="pt-4 border-t border-white/10 space-y-3">
+            <h3 className="text-sm font-semibold text-[#F5F5F5]">Venuza Member Pass</h3>
+            <div className="rounded-2xl border border-[#748BFF]/30 bg-gradient-to-r from-[#171A28] via-[#15171D] to-[#1A2018] p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="text-xs font-bold tracking-widest text-[#748BFF]">VENUZA PASS</div>
+                <div className="mt-1 text-sm font-semibold text-[#F5F5F5]">
+                  {user?.name} • Standard Member
+                </div>
+                <div className="text-xs text-[#9295A1]">
+                  Instant QR check-in &amp; priority event updates enabled
+                </div>
+              </div>
+              <span className="rounded-full bg-[#B5F36D]/15 border border-[#B5F36D]/30 px-3 py-1 text-xs font-semibold text-[#B5F36D]">
+                Verified
+              </span>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-[#9295A1]">
+              <Link to="/about" className="hover:text-[#F5F5F5] transition">
+                About Venuza
+              </Link>
+              <Link to="/terms" className="hover:text-[#F5F5F5] transition">
+                Terms &amp; Conditions
+              </Link>
+              <Link to="/privacy" className="hover:text-[#F5F5F5] transition">
+                Privacy Policy
+              </Link>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm font-medium text-red-300 hover:bg-red-500/20 transition"
+            >
+              <LogOut className="h-4 w-4" />
+              Sign Out
+            </button>
+          </div>
         </div>
       </div>
     </MainLayout>
