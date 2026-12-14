@@ -90,20 +90,20 @@ export const HomePage: React.FC = () => {
 
       {/* Categories Section */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
             <h2 className="font-display text-2xl font-bold text-[#F5F5F5]">Browse by Category</h2>
             <p className="text-sm text-[#9295A1]">Find experiences tailored to your vibe</p>
           </div>
           <Link
             to="/categories"
-            className="inline-flex items-center gap-1 text-sm font-medium text-[#B5F36D] hover:underline"
+            className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-[#B5F36D] hover:underline"
           >
             All Categories <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.key}

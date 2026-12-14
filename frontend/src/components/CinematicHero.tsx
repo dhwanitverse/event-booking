@@ -217,22 +217,22 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({ totalEvents }) => 
               />
             </div>
 
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-2 min-w-0">
               <input
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 aria-label="Date"
-                className="w-full rounded-xl border border-white/10 bg-[#15171D] px-3 py-2.5 text-sm text-[#F5F5F5] focus:border-[#B5F36D] focus:outline-none"
+                className="w-full min-w-0 appearance-none rounded-xl border border-white/10 bg-[#15171D] px-3 py-2.5 text-sm text-[#F5F5F5] [color-scheme:dark] focus:border-[#B5F36D] focus:outline-none"
               />
             </div>
 
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-2 min-w-0">
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as EventCategory | '')}
                 aria-label="Category"
-                className="w-full rounded-xl border border-white/10 bg-[#15171D] px-3 py-2.5 text-sm text-[#F5F5F5] focus:border-[#B5F36D] focus:outline-none"
+                className="w-full min-w-0 rounded-xl border border-white/10 bg-[#15171D] px-3 py-2.5 text-sm text-[#F5F5F5] [color-scheme:dark] focus:border-[#B5F36D] focus:outline-none"
               >
                 <option value="">All Categories</option>
                 <option value="CONCERT">Concerts</option>
