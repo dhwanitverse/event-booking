@@ -200,15 +200,15 @@ export const ProfilePage: React.FC = () => {
           </div>
 
           <div className="pt-4 border-t border-white/10 space-y-3">
-            <h3 className="text-sm font-semibold text-[#F5F5F5]">Venuza Member Pass</h3>
+            <h3 className="text-sm font-semibold text-[#F5F5F5]">Venuza Account</h3>
             <div className="rounded-2xl border border-[#748BFF]/30 bg-gradient-to-r from-[#171A28] via-[#15171D] to-[#1A2018] p-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="text-xs font-bold tracking-widest text-[#748BFF]">VENUZA PASS</div>
+                <div className="text-xs font-bold tracking-widest text-[#748BFF]">VENUZA ACCOUNT</div>
                 <div className="mt-1 text-sm font-semibold text-[#F5F5F5]">
-                  {user?.name} • Standard Member
+                  {user?.name} • Registered Account
                 </div>
                 <div className="text-xs text-[#9295A1]">
-                  Instant QR check-in &amp; priority event updates enabled
+                  Book events, save tickets, and access QR passes anytime
                 </div>
               </div>
               <span className="rounded-full bg-[#B5F36D]/15 border border-[#B5F36D]/30 px-3 py-1 text-xs font-semibold text-[#B5F36D]">
