@@ -3,7 +3,11 @@ import bcrypt from 'bcrypt';
 import { Role } from '@prisma/client';
 import { ConflictError, UnauthorizedError } from '../../utils/AppError';
 import { signToken } from '../../utils/jwt';
-import { isMailerConfigured, sendPasswordResetEmail } from '../../utils/mailer';
+import {
+  isMailerConfigured,
+  sendLoginNotificationEmail,
+  sendPasswordResetEmail,
+} from '../../utils/mailer';
 
 export interface AuthRepositoryPort {
   findByEmail(email: string): Promise<{
@@ -77,6 +81,18 @@ export class AuthService {
       this.config.jwtExpiresIn
     );
 
+    if (isMailerConfigured()) {
+      void sendLoginNotificationEmail(
+        user.email,
+        user.name,
+        process.env.FRONTEND_URL || 'https://event-booking-hazel.vercel.app'
+      ).catch(
+        (err) => {
+          console.error('Failed to send login notification email:', err);
+        }
+      );
+    }
+
     return {
       user: {
         id: user.id,
@@ -105,6 +121,18 @@ export class AuthService {
       this.config.jwtSecret,
       this.config.jwtExpiresIn
     );
+
+    if (isMailerConfigured()) {
+      void sendLoginNotificationEmail(
+        user.email,
+        user.name,
+        process.env.FRONTEND_URL || 'https://event-booking-hazel.vercel.app'
+      ).catch(
+        (err) => {
+          console.error('Failed to send login notification email:', err);
+        }
+      );
+    }
 
     return {
       user: {
